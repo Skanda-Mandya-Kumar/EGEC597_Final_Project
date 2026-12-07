@@ -1,0 +1,52 @@
+
+****** Vivado v2021.1 (64-bit)
+  **** SW Build 3247384 on Thu Jun 10 19:36:33 MDT 2021
+  **** IP Build 3246043 on Fri Jun 11 00:30:35 MDT 2021
+    ** Copyright 1986-2021 Xilinx, Inc. All Rights Reserved.
+
+source {C:\Users\SKANDA MK\Documents\Codex\2026-10-01\take\outputs\experiments_20261109\program_batch.tcl}
+# if {[llength $argv]!=2} {error {Usage: program_batch.tcl aes|coremark|embench 0|1|2|3}}
+# set workload [lindex $argv 0]
+# set mode [lindex $argv 1]
+# source {C:/Users/SKANDA MK/Documents/Codex/2026-10-01/take/outputs/experiments_20261109/program_one.tcl}
+## if {![info exists workload] || ![info exists mode]} {error {Set workload and mode first.}}
+## if {$workload ni {aes coremark embench} || $mode ni {0 1 2 3}} {error {Invalid workload/mode}}
+## set expdir {C:/Users/SKANDA MK/Documents/Codex/2026-10-01/take/outputs/experiments_20261109}
+## set bit [file join $expdir bitstreams ${workload}_m${mode}.bit]
+## if {![file exists $bit]} {error "Build this bitstream first: $bit"}
+## open_hw_manager
+## connect_hw_server
+INFO: [Labtools 27-2285] Connecting to hw_server url TCP:localhost:3121
+INFO: [Labtools 27-2222] Launching hw_server...
+INFO: [Labtools 27-2221] Launch Output:
+
+****** Xilinx hw_server v2021.1
+  **** Build date : Jun 10 2021 at 20:17:23
+    ** Copyright 1986-2021 Xilinx, Inc. All Rights Reserved.
+
+
+INFO: [Labtools 27-3415] Connecting to cs_server url TCP:localhost:3042
+INFO: [Labtools 27-3417] Launching cs_server...
+INFO: [Labtools 27-2221] Launch Output:
+
+
+******** Xilinx cs_server v2021.1
+  ****** Build date   : May 26 2021-10:32:33
+    **** Build number : 2021.1.1622050353
+      ** Copyright 2017-2026 Xilinx, Inc. All Rights Reserved.
+
+
+
+connect_hw_server: Time (s): cpu = 00:00:00 ; elapsed = 00:00:08 . Memory (MB): peak = 1135.281 ; gain = 0.000
+## open_hw_target
+INFO: [Labtoolstcl 44-466] Opening hw_target localhost:3121/xilinx_tcf/Digilent/210292A4C0B2A
+## set devices [get_hw_devices -quiet *xc7a100t*]
+## if {[llength $devices]!=1} {error {Expected exactly one Nexys 4 DDR xc7a100t device.}}
+## set device [lindex $devices 0]
+## current_hw_device $device
+## set_property PROGRAM.FILE $bit $device
+## program_hw_devices $device
+INFO: [Labtools 27-3164] End of startup status: HIGH
+## puts "Programmed ${workload}_m${mode}. Start the matching COM10 capture."
+Programmed coremark_m0. Start the matching COM10 capture.
+INFO: [Common 17-206] Exiting Vivado at Mon Nov  9 08:55:49 2026...

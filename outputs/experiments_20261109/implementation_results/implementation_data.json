@@ -1,0 +1,3088 @@
+{
+  "runs": [
+    {
+      "id": "aes_m0",
+      "workload": "aes",
+      "mode": 0,
+      "sources": {
+        "timing": {
+          "file": "aes_m0_timing.rpt",
+          "sha256": "33f61cb0d15052082db1e897663dcac7f539a2fb195f1aff85c25f6ca10a136d"
+        },
+        "routed": {
+          "file": "aes_m0_utilization.rpt",
+          "sha256": "0cd6728433241717d38da9425a42a973d9d30cef38cbf6b52e5798d0cfe5272a"
+        },
+        "synthesis": {
+          "file": "aes_m0_synth_utilization.rpt",
+          "sha256": "5f8ea665d998b7a0717a828c366fe6b16a0e6dbdb1f4cc3229f0c05abd7d14b9"
+        },
+        "drc": {
+          "file": "aes_m0_drc.rpt",
+          "sha256": "2da3e9bb4aed572d28b0bcb162264726917165a6a400d463b69922257728bd92"
+        }
+      },
+      "metadata": {
+        "timing": {
+          "Tool Version": "Vivado v.2021.1 (win64) Build 3247384 Thu Jun 10 19:36:33 MDT 2021",
+          "Date": "Mon Nov  9 07:36:41 2026",
+          "Design": "nexys4ddr_aes_uart_top",
+          "Device": "7a100t-csg324",
+          "Design State": null
+        },
+        "routed": {
+          "Tool Version": "Vivado v.2021.1 (win64) Build 3247384 Thu Jun 10 19:36:33 MDT 2021",
+          "Date": "Mon Nov  9 07:36:41 2026",
+          "Design": "nexys4ddr_aes_uart_top",
+          "Device": "7a100tcsg324-1",
+          "Design State": "Routed"
+        },
+        "synthesis": {
+          "Tool Version": "Vivado v.2021.1 (win64) Build 3247384 Thu Jun 10 19:36:33 MDT 2021",
+          "Date": "Mon Nov  9 07:33:59 2026",
+          "Design": "nexys4ddr_aes_uart_top",
+          "Device": "7a100tcsg324-1",
+          "Design State": "Synthesized"
+        },
+        "drc": {
+          "Tool Version": "Vivado v.2021.1 (win64) Build 3247384 Thu Jun 10 19:36:33 MDT 2021",
+          "Date": "Mon Nov  9 07:36:44 2026",
+          "Design": "nexys4ddr_aes_uart_top",
+          "Device": "xc7a100tcsg324-1",
+          "Design State": "Fully Routed"
+        }
+      },
+      "timing": {
+        "wns_ns": 5.6,
+        "tns_ns": 0.0,
+        "setup_failing": 0,
+        "setup_endpoints": 17463,
+        "whs_ns": 0.033,
+        "ths_ns": 0.0,
+        "hold_failing": 0,
+        "hold_endpoints": 17463,
+        "wpws_ns": 3.0,
+        "tpws_ns": 0.0,
+        "pulse_failing": 0,
+        "pulse_endpoints": 4997,
+        "clocks": [
+          {
+            "name": "sys_clk",
+            "period_ns": 10.0,
+            "mhz": 100.0
+          },
+          {
+            "name": "clk_out1_clk_50m_1",
+            "period_ns": 20.0,
+            "mhz": 50.0
+          },
+          {
+            "name": "clkfbout_clk_50m_1",
+            "period_ns": 10.0,
+            "mhz": 100.0
+          }
+        ],
+        "clock_mhz": 50.0,
+        "period_ns": 20.0,
+        "met": true,
+        "critical_source": "board_system/repeat_controller/reset_count_reg[1]/C",
+        "critical_destination": "board_system/system/ram/restore_index_reg_rep_0_12/ADDRARDADDR[0]",
+        "path_delay_ns": 13.459,
+        "logic_delay_ns": 0.974,
+        "route_delay_ns": 12.485,
+        "logic_levels": 4,
+        "unclocked": 0,
+        "unconstrained_internal": 0,
+        "false_path_inputs": 1,
+        "false_path_outputs": 5
+      },
+      "routed": {
+        "luts": {
+          "used": 5449.0,
+          "capacity": 63400.0,
+          "percent": 8.59
+        },
+        "logic_luts": {
+          "used": 5053.0,
+          "capacity": 63400.0,
+          "percent": 7.97
+        },
+        "memory_luts": {
+          "used": 396.0,
+          "capacity": 19000.0,
+          "percent": 2.08
+        },
+        "distributed_luts": {
+          "used": 396.0,
+          "capacity": null,
+          "percent": null
+        },
+        "registers": {
+          "used": 4456.0,
+          "capacity": 126800.0,
+          "percent": 3.51
+        },
+        "flip_flops": {
+          "used": 4456.0,
+          "capacity": 126800.0,
+          "percent": 3.51
+        },
+        "latches": {
+          "used": 0.0,
+          "capacity": 126800.0,
+          "percent": 0.0
+        },
+        "slices": {
+          "used": 1822.0,
+          "capacity": 15850.0,
+          "percent": 11.5
+        },
+        "bram_tiles": {
+          "used": 63.0,
+          "capacity": 135.0,
+          "percent": 46.67
+        },
+        "ramb36": {
+          "used": 63.0,
+          "capacity": 135.0,
+          "percent": 46.67
+        },
+        "ramb18": {
+          "used": 0.0,
+          "capacity": 270.0,
+          "percent": 0.0
+        },
+        "dsps": {
+          "used": 0.0,
+          "capacity": 240.0,
+          "percent": 0.0
+        },
+        "io": {
+          "used": 11.0,
+          "capacity": 210.0,
+          "percent": 5.24
+        },
+        "bufg": {
+          "used": 2.0,
+          "capacity": 32.0,
+          "percent": 6.25
+        },
+        "mmcm": {
+          "used": 1.0,
+          "capacity": 6.0,
+          "percent": 16.67
+        },
+        "pll": {
+          "used": 0.0,
+          "capacity": 6.0,
+          "percent": 0.0
+        }
+      },
+      "synthesis": {
+        "luts": {
+          "used": 5527.0,
+          "capacity": 63400.0,
+          "percent": 8.72
+        },
+        "logic_luts": {
+          "used": 5127.0,
+          "capacity": 63400.0,
+          "percent": 8.09
+        },
+        "memory_luts": {
+          "used": 400.0,
+          "capacity": 19000.0,
+          "percent": 2.11
+        },
+        "distributed_luts": {
+          "used": 400.0,
+          "capacity": null,
+          "percent": null
+        },
+        "registers": {
+          "used": 4455.0,
+          "capacity": 126800.0,
+          "percent": 3.51
+        },
+        "flip_flops": {
+          "used": 4455.0,
+          "capacity": 126800.0,
+          "percent": 3.51
+        },
+        "latches": {
+          "used": 0.0,
+          "capacity": 126800.0,
+          "percent": 0.0
+        },
+        "slices": null,
+        "bram_tiles": {
+          "used": 63.0,
+          "capacity": 135.0,
+          "percent": 46.67
+        },
+        "ramb36": {
+          "used": 63.0,
+          "capacity": 135.0,
+          "percent": 46.67
+        },
+        "ramb18": {
+          "used": 0.0,
+          "capacity": 270.0,
+          "percent": 0.0
+        },
+        "dsps": {
+          "used": 0.0,
+          "capacity": 240.0,
+          "percent": 0.0
+        },
+        "io": {
+          "used": 11.0,
+          "capacity": 210.0,
+          "percent": 5.24
+        },
+        "bufg": {
+          "used": 2.0,
+          "capacity": 32.0,
+          "percent": 6.25
+        },
+        "mmcm": {
+          "used": 1.0,
+          "capacity": 6.0,
+          "percent": 16.67
+        },
+        "pll": {
+          "used": 0.0,
+          "capacity": 6.0,
+          "percent": 0.0
+        }
+      },
+      "drc": {
+        "rules": [
+          {
+            "rule": "CFGBVS-1",
+            "severity": "Warning",
+            "description": "Missing CFGBVS and CONFIG_VOLTAGE Design Properties",
+            "count": 1
+          }
+        ],
+        "errors": 0,
+        "warnings": 1
+      },
+      "implemented": true,
+      "state": "Routed"
+    },
+    {
+      "id": "aes_m1",
+      "workload": "aes",
+      "mode": 1,
+      "sources": {
+        "timing": {
+          "file": "aes_m1_timing.rpt",
+          "sha256": "c53e1ec770adf2f091a40e2d4dbe4b9de7132bb054a49727a7cb4012c884b041"
+        },
+        "routed": {
+          "file": "aes_m1_utilization.rpt",
+          "sha256": "f5611f03bf5278bd870d5e04abfcd4cbea4e376bf1e31af4adc557da22b9c754"
+        },
+        "synthesis": {
+          "file": "aes_m1_synth_utilization.rpt",
+          "sha256": "cc90249dd5f3cd7ea9320f6f200cdf4cac36e282c49930568fb1ef9c95f85350"
+        },
+        "drc": {
+          "file": "aes_m1_drc.rpt",
+          "sha256": "b421d25b8ce336a96a6b68a3662ac6947188e7669a476ca8a03df6cc66606adf"
+        }
+      },
+      "metadata": {
+        "timing": {
+          "Tool Version": "Vivado v.2021.1 (win64) Build 3247384 Thu Jun 10 19:36:33 MDT 2021",
+          "Date": "Mon Nov  9 07:43:16 2026",
+          "Design": "nexys4ddr_aes_uart_top",
+          "Device": "7a100t-csg324",
+          "Design State": null
+        },
+        "routed": {
+          "Tool Version": "Vivado v.2021.1 (win64) Build 3247384 Thu Jun 10 19:36:33 MDT 2021",
+          "Date": "Mon Nov  9 07:43:16 2026",
+          "Design": "nexys4ddr_aes_uart_top",
+          "Device": "7a100tcsg324-1",
+          "Design State": "Routed"
+        },
+        "synthesis": {
+          "Tool Version": "Vivado v.2021.1 (win64) Build 3247384 Thu Jun 10 19:36:33 MDT 2021",
+          "Date": "Mon Nov  9 07:40:22 2026",
+          "Design": "nexys4ddr_aes_uart_top",
+          "Device": "7a100tcsg324-1",
+          "Design State": "Synthesized"
+        },
+        "drc": {
+          "Tool Version": "Vivado v.2021.1 (win64) Build 3247384 Thu Jun 10 19:36:33 MDT 2021",
+          "Date": "Mon Nov  9 07:43:18 2026",
+          "Design": "nexys4ddr_aes_uart_top",
+          "Device": "xc7a100tcsg324-1",
+          "Design State": "Fully Routed"
+        }
+      },
+      "timing": {
+        "wns_ns": 4.557,
+        "tns_ns": 0.0,
+        "setup_failing": 0,
+        "setup_endpoints": 17635,
+        "whs_ns": 0.046,
+        "ths_ns": 0.0,
+        "hold_failing": 0,
+        "hold_endpoints": 17635,
+        "wpws_ns": 3.0,
+        "tpws_ns": 0.0,
+        "pulse_failing": 0,
+        "pulse_endpoints": 5008,
+        "clocks": [
+          {
+            "name": "sys_clk",
+            "period_ns": 10.0,
+            "mhz": 100.0
+          },
+          {
+            "name": "clk_out1_clk_50m_1",
+            "period_ns": 20.0,
+            "mhz": 50.0
+          },
+          {
+            "name": "clkfbout_clk_50m_1",
+            "period_ns": 10.0,
+            "mhz": 100.0
+          }
+        ],
+        "clock_mhz": 50.0,
+        "period_ns": 20.0,
+        "met": true,
+        "critical_source": "board_system/system/req_set_reg[1]/C",
+        "critical_destination": "board_system/system/writebacks_reg[56]/CE",
+        "path_delay_ns": 15.052,
+        "logic_delay_ns": 3.105,
+        "route_delay_ns": 11.947,
+        "logic_levels": 13,
+        "unclocked": 0,
+        "unconstrained_internal": 0,
+        "false_path_inputs": 1,
+        "false_path_outputs": 5
+      },
+      "routed": {
+        "luts": {
+          "used": 5416.0,
+          "capacity": 63400.0,
+          "percent": 8.54
+        },
+        "logic_luts": {
+          "used": 5020.0,
+          "capacity": 63400.0,
+          "percent": 7.92
+        },
+        "memory_luts": {
+          "used": 396.0,
+          "capacity": 19000.0,
+          "percent": 2.08
+        },
+        "distributed_luts": {
+          "used": 396.0,
+          "capacity": null,
+          "percent": null
+        },
+        "registers": {
+          "used": 4467.0,
+          "capacity": 126800.0,
+          "percent": 3.52
+        },
+        "flip_flops": {
+          "used": 4467.0,
+          "capacity": 126800.0,
+          "percent": 3.52
+        },
+        "latches": {
+          "used": 0.0,
+          "capacity": 126800.0,
+          "percent": 0.0
+        },
+        "slices": {
+          "used": 1822.0,
+          "capacity": 15850.0,
+          "percent": 11.5
+        },
+        "bram_tiles": {
+          "used": 63.0,
+          "capacity": 135.0,
+          "percent": 46.67
+        },
+        "ramb36": {
+          "used": 63.0,
+          "capacity": 135.0,
+          "percent": 46.67
+        },
+        "ramb18": {
+          "used": 0.0,
+          "capacity": 270.0,
+          "percent": 0.0
+        },
+        "dsps": {
+          "used": 0.0,
+          "capacity": 240.0,
+          "percent": 0.0
+        },
+        "io": {
+          "used": 11.0,
+          "capacity": 210.0,
+          "percent": 5.24
+        },
+        "bufg": {
+          "used": 2.0,
+          "capacity": 32.0,
+          "percent": 6.25
+        },
+        "mmcm": {
+          "used": 1.0,
+          "capacity": 6.0,
+          "percent": 16.67
+        },
+        "pll": {
+          "used": 0.0,
+          "capacity": 6.0,
+          "percent": 0.0
+        }
+      },
+      "synthesis": {
+        "luts": {
+          "used": 5490.0,
+          "capacity": 63400.0,
+          "percent": 8.66
+        },
+        "logic_luts": {
+          "used": 5090.0,
+          "capacity": 63400.0,
+          "percent": 8.03
+        },
+        "memory_luts": {
+          "used": 400.0,
+          "capacity": 19000.0,
+          "percent": 2.11
+        },
+        "distributed_luts": {
+          "used": 400.0,
+          "capacity": null,
+          "percent": null
+        },
+        "registers": {
+          "used": 4466.0,
+          "capacity": 126800.0,
+          "percent": 3.52
+        },
+        "flip_flops": {
+          "used": 4466.0,
+          "capacity": 126800.0,
+          "percent": 3.52
+        },
+        "latches": {
+          "used": 0.0,
+          "capacity": 126800.0,
+          "percent": 0.0
+        },
+        "slices": null,
+        "bram_tiles": {
+          "used": 63.0,
+          "capacity": 135.0,
+          "percent": 46.67
+        },
+        "ramb36": {
+          "used": 63.0,
+          "capacity": 135.0,
+          "percent": 46.67
+        },
+        "ramb18": {
+          "used": 0.0,
+          "capacity": 270.0,
+          "percent": 0.0
+        },
+        "dsps": {
+          "used": 0.0,
+          "capacity": 240.0,
+          "percent": 0.0
+        },
+        "io": {
+          "used": 11.0,
+          "capacity": 210.0,
+          "percent": 5.24
+        },
+        "bufg": {
+          "used": 2.0,
+          "capacity": 32.0,
+          "percent": 6.25
+        },
+        "mmcm": {
+          "used": 1.0,
+          "capacity": 6.0,
+          "percent": 16.67
+        },
+        "pll": {
+          "used": 0.0,
+          "capacity": 6.0,
+          "percent": 0.0
+        }
+      },
+      "drc": {
+        "rules": [
+          {
+            "rule": "CFGBVS-1",
+            "severity": "Warning",
+            "description": "Missing CFGBVS and CONFIG_VOLTAGE Design Properties",
+            "count": 1
+          }
+        ],
+        "errors": 0,
+        "warnings": 1
+      },
+      "implemented": true,
+      "state": "Routed"
+    },
+    {
+      "id": "aes_m2",
+      "workload": "aes",
+      "mode": 2,
+      "sources": {
+        "timing": {
+          "file": "aes_m2_timing.rpt",
+          "sha256": "119dd48a4d67ca7995e59409f8d6c1d40c1fa715190eee0a6e2f94d2f4a668cd"
+        },
+        "routed": {
+          "file": "aes_m2_utilization.rpt",
+          "sha256": "b3551f5b2a5ab43712bd4e9ca2f9add5bf49297670e50a985e0b0ad8e130310b"
+        },
+        "synthesis": {
+          "file": "aes_m2_synth_utilization.rpt",
+          "sha256": "b6d7ff473f943f0b427c712e4e583d2762d57add104d861d9829f04971d8fe6d"
+        },
+        "drc": {
+          "file": "aes_m2_drc.rpt",
+          "sha256": "d56db025708efe7a50955e3a28f9578cba6018933cc26b6b2aacfc4d13f4fd40"
+        }
+      },
+      "metadata": {
+        "timing": {
+          "Tool Version": "Vivado v.2021.1 (win64) Build 3247384 Thu Jun 10 19:36:33 MDT 2021",
+          "Date": "Mon Nov  9 07:48:59 2026",
+          "Design": "nexys4ddr_aes_uart_top",
+          "Device": "7a100t-csg324",
+          "Design State": null
+        },
+        "routed": {
+          "Tool Version": "Vivado v.2021.1 (win64) Build 3247384 Thu Jun 10 19:36:33 MDT 2021",
+          "Date": "Mon Nov  9 07:48:59 2026",
+          "Design": "nexys4ddr_aes_uart_top",
+          "Device": "7a100tcsg324-1",
+          "Design State": "Routed"
+        },
+        "synthesis": {
+          "Tool Version": "Vivado v.2021.1 (win64) Build 3247384 Thu Jun 10 19:36:33 MDT 2021",
+          "Date": "Mon Nov  9 07:46:00 2026",
+          "Design": "nexys4ddr_aes_uart_top",
+          "Device": "7a100tcsg324-1",
+          "Design State": "Synthesized"
+        },
+        "drc": {
+          "Tool Version": "Vivado v.2021.1 (win64) Build 3247384 Thu Jun 10 19:36:33 MDT 2021",
+          "Date": "Mon Nov  9 07:49:01 2026",
+          "Design": "nexys4ddr_aes_uart_top",
+          "Device": "xc7a100tcsg324-1",
+          "Design State": "Fully Routed"
+        }
+      },
+      "timing": {
+        "wns_ns": 2.07,
+        "tns_ns": 0.0,
+        "setup_failing": 0,
+        "setup_endpoints": 17783,
+        "whs_ns": 0.046,
+        "ths_ns": 0.0,
+        "hold_failing": 0,
+        "hold_endpoints": 17783,
+        "wpws_ns": 3.0,
+        "tpws_ns": 0.0,
+        "pulse_failing": 0,
+        "pulse_endpoints": 5070,
+        "clocks": [
+          {
+            "name": "sys_clk",
+            "period_ns": 10.0,
+            "mhz": 100.0
+          },
+          {
+            "name": "clk_out1_clk_50m_1",
+            "period_ns": 20.0,
+            "mhz": 50.0
+          },
+          {
+            "name": "clkfbout_clk_50m_1",
+            "period_ns": 10.0,
+            "mhz": 100.0
+          }
+        ],
+        "clock_mhz": 50.0,
+        "period_ns": 20.0,
+        "met": true,
+        "critical_source": "board_system/system/req_set_reg[1]/C",
+        "critical_destination": "board_system/system/writebacks_reg[16]/CE",
+        "path_delay_ns": 17.689,
+        "logic_delay_ns": 3.886,
+        "route_delay_ns": 13.803,
+        "logic_levels": 18,
+        "unclocked": 0,
+        "unconstrained_internal": 0,
+        "false_path_inputs": 1,
+        "false_path_outputs": 6
+      },
+      "routed": {
+        "luts": {
+          "used": 5560.0,
+          "capacity": 63400.0,
+          "percent": 8.77
+        },
+        "logic_luts": {
+          "used": 5164.0,
+          "capacity": 63400.0,
+          "percent": 8.15
+        },
+        "memory_luts": {
+          "used": 396.0,
+          "capacity": 19000.0,
+          "percent": 2.08
+        },
+        "distributed_luts": {
+          "used": 396.0,
+          "capacity": null,
+          "percent": null
+        },
+        "registers": {
+          "used": 4529.0,
+          "capacity": 126800.0,
+          "percent": 3.57
+        },
+        "flip_flops": {
+          "used": 4529.0,
+          "capacity": 126800.0,
+          "percent": 3.57
+        },
+        "latches": {
+          "used": 0.0,
+          "capacity": 126800.0,
+          "percent": 0.0
+        },
+        "slices": {
+          "used": 1836.0,
+          "capacity": 15850.0,
+          "percent": 11.58
+        },
+        "bram_tiles": {
+          "used": 63.0,
+          "capacity": 135.0,
+          "percent": 46.67
+        },
+        "ramb36": {
+          "used": 63.0,
+          "capacity": 135.0,
+          "percent": 46.67
+        },
+        "ramb18": {
+          "used": 0.0,
+          "capacity": 270.0,
+          "percent": 0.0
+        },
+        "dsps": {
+          "used": 0.0,
+          "capacity": 240.0,
+          "percent": 0.0
+        },
+        "io": {
+          "used": 11.0,
+          "capacity": 210.0,
+          "percent": 5.24
+        },
+        "bufg": {
+          "used": 2.0,
+          "capacity": 32.0,
+          "percent": 6.25
+        },
+        "mmcm": {
+          "used": 1.0,
+          "capacity": 6.0,
+          "percent": 16.67
+        },
+        "pll": {
+          "used": 0.0,
+          "capacity": 6.0,
+          "percent": 0.0
+        }
+      },
+      "synthesis": {
+        "luts": {
+          "used": 5626.0,
+          "capacity": 63400.0,
+          "percent": 8.87
+        },
+        "logic_luts": {
+          "used": 5226.0,
+          "capacity": 63400.0,
+          "percent": 8.24
+        },
+        "memory_luts": {
+          "used": 400.0,
+          "capacity": 19000.0,
+          "percent": 2.11
+        },
+        "distributed_luts": {
+          "used": 400.0,
+          "capacity": null,
+          "percent": null
+        },
+        "registers": {
+          "used": 4528.0,
+          "capacity": 126800.0,
+          "percent": 3.57
+        },
+        "flip_flops": {
+          "used": 4528.0,
+          "capacity": 126800.0,
+          "percent": 3.57
+        },
+        "latches": {
+          "used": 0.0,
+          "capacity": 126800.0,
+          "percent": 0.0
+        },
+        "slices": null,
+        "bram_tiles": {
+          "used": 63.0,
+          "capacity": 135.0,
+          "percent": 46.67
+        },
+        "ramb36": {
+          "used": 63.0,
+          "capacity": 135.0,
+          "percent": 46.67
+        },
+        "ramb18": {
+          "used": 0.0,
+          "capacity": 270.0,
+          "percent": 0.0
+        },
+        "dsps": {
+          "used": 0.0,
+          "capacity": 240.0,
+          "percent": 0.0
+        },
+        "io": {
+          "used": 11.0,
+          "capacity": 210.0,
+          "percent": 5.24
+        },
+        "bufg": {
+          "used": 2.0,
+          "capacity": 32.0,
+          "percent": 6.25
+        },
+        "mmcm": {
+          "used": 1.0,
+          "capacity": 6.0,
+          "percent": 16.67
+        },
+        "pll": {
+          "used": 0.0,
+          "capacity": 6.0,
+          "percent": 0.0
+        }
+      },
+      "drc": {
+        "rules": [
+          {
+            "rule": "CFGBVS-1",
+            "severity": "Warning",
+            "description": "Missing CFGBVS and CONFIG_VOLTAGE Design Properties",
+            "count": 1
+          }
+        ],
+        "errors": 0,
+        "warnings": 1
+      },
+      "implemented": true,
+      "state": "Routed"
+    },
+    {
+      "id": "aes_m3",
+      "workload": "aes",
+      "mode": 3,
+      "sources": {
+        "timing": {
+          "file": "aes_m3_timing.rpt",
+          "sha256": "1f061a34603869fa64b9f7cfe45ab8d338e411ba611217e4efa841331fed7dca"
+        },
+        "routed": {
+          "file": "aes_m3_utilization.rpt",
+          "sha256": "abae55c8b50246c6250e08cd64e91f7eb294a8c5efc48a298dad92230b70821a"
+        },
+        "synthesis": {
+          "file": "aes_m3_synth_utilization.rpt",
+          "sha256": "49601a7041615f999e0e046a3b3030d073e18c3073a7d64d9db18ef45fb088e5"
+        },
+        "drc": {
+          "file": "aes_m3_drc.rpt",
+          "sha256": "424cfa2dd4166040eb096bf6f42b10c9d9b01aca16c07778ea80b1c5c5e01dd5"
+        }
+      },
+      "metadata": {
+        "timing": {
+          "Tool Version": "Vivado v.2021.1 (win64) Build 3247384 Thu Jun 10 19:36:33 MDT 2021",
+          "Date": "Mon Nov  9 07:54:41 2026",
+          "Design": "nexys4ddr_aes_uart_top",
+          "Device": "7a100t-csg324",
+          "Design State": null
+        },
+        "routed": {
+          "Tool Version": "Vivado v.2021.1 (win64) Build 3247384 Thu Jun 10 19:36:33 MDT 2021",
+          "Date": "Mon Nov  9 07:54:41 2026",
+          "Design": "nexys4ddr_aes_uart_top",
+          "Device": "7a100tcsg324-1",
+          "Design State": "Routed"
+        },
+        "synthesis": {
+          "Tool Version": "Vivado v.2021.1 (win64) Build 3247384 Thu Jun 10 19:36:33 MDT 2021",
+          "Date": "Mon Nov  9 07:51:47 2026",
+          "Design": "nexys4ddr_aes_uart_top",
+          "Device": "7a100tcsg324-1",
+          "Design State": "Synthesized"
+        },
+        "drc": {
+          "Tool Version": "Vivado v.2021.1 (win64) Build 3247384 Thu Jun 10 19:36:33 MDT 2021",
+          "Date": "Mon Nov  9 07:54:43 2026",
+          "Design": "nexys4ddr_aes_uart_top",
+          "Device": "xc7a100tcsg324-1",
+          "Design State": "Fully Routed"
+        }
+      },
+      "timing": {
+        "wns_ns": 1.593,
+        "tns_ns": 0.0,
+        "setup_failing": 0,
+        "setup_endpoints": 18014,
+        "whs_ns": 0.035,
+        "ths_ns": 0.0,
+        "hold_failing": 0,
+        "hold_endpoints": 18014,
+        "wpws_ns": 3.0,
+        "tpws_ns": 0.0,
+        "pulse_failing": 0,
+        "pulse_endpoints": 5144,
+        "clocks": [
+          {
+            "name": "sys_clk",
+            "period_ns": 10.0,
+            "mhz": 100.0
+          },
+          {
+            "name": "clk_out1_clk_50m_1",
+            "period_ns": 20.0,
+            "mhz": 50.0
+          },
+          {
+            "name": "clkfbout_clk_50m_1",
+            "period_ns": 10.0,
+            "mhz": 100.0
+          }
+        ],
+        "clock_mhz": 50.0,
+        "period_ns": 20.0,
+        "met": true,
+        "critical_source": "board_system/system/req_set_reg[1]/C",
+        "critical_destination": "board_system/system/writebacks_reg[0]/CE",
+        "path_delay_ns": 18.174,
+        "logic_delay_ns": 3.05,
+        "route_delay_ns": 15.124,
+        "logic_levels": 17,
+        "unclocked": 0,
+        "unconstrained_internal": 0,
+        "false_path_inputs": 1,
+        "false_path_outputs": 9
+      },
+      "routed": {
+        "luts": {
+          "used": 5651.0,
+          "capacity": 63400.0,
+          "percent": 8.91
+        },
+        "logic_luts": {
+          "used": 5255.0,
+          "capacity": 63400.0,
+          "percent": 8.29
+        },
+        "memory_luts": {
+          "used": 396.0,
+          "capacity": 19000.0,
+          "percent": 2.08
+        },
+        "distributed_luts": {
+          "used": 396.0,
+          "capacity": null,
+          "percent": null
+        },
+        "registers": {
+          "used": 4603.0,
+          "capacity": 126800.0,
+          "percent": 3.63
+        },
+        "flip_flops": {
+          "used": 4603.0,
+          "capacity": 126800.0,
+          "percent": 3.63
+        },
+        "latches": {
+          "used": 0.0,
+          "capacity": 126800.0,
+          "percent": 0.0
+        },
+        "slices": {
+          "used": 1870.0,
+          "capacity": 15850.0,
+          "percent": 11.8
+        },
+        "bram_tiles": {
+          "used": 63.0,
+          "capacity": 135.0,
+          "percent": 46.67
+        },
+        "ramb36": {
+          "used": 63.0,
+          "capacity": 135.0,
+          "percent": 46.67
+        },
+        "ramb18": {
+          "used": 0.0,
+          "capacity": 270.0,
+          "percent": 0.0
+        },
+        "dsps": {
+          "used": 0.0,
+          "capacity": 240.0,
+          "percent": 0.0
+        },
+        "io": {
+          "used": 11.0,
+          "capacity": 210.0,
+          "percent": 5.24
+        },
+        "bufg": {
+          "used": 2.0,
+          "capacity": 32.0,
+          "percent": 6.25
+        },
+        "mmcm": {
+          "used": 1.0,
+          "capacity": 6.0,
+          "percent": 16.67
+        },
+        "pll": {
+          "used": 0.0,
+          "capacity": 6.0,
+          "percent": 0.0
+        }
+      },
+      "synthesis": {
+        "luts": {
+          "used": 5729.0,
+          "capacity": 63400.0,
+          "percent": 9.04
+        },
+        "logic_luts": {
+          "used": 5329.0,
+          "capacity": 63400.0,
+          "percent": 8.41
+        },
+        "memory_luts": {
+          "used": 400.0,
+          "capacity": 19000.0,
+          "percent": 2.11
+        },
+        "distributed_luts": {
+          "used": 400.0,
+          "capacity": null,
+          "percent": null
+        },
+        "registers": {
+          "used": 4602.0,
+          "capacity": 126800.0,
+          "percent": 3.63
+        },
+        "flip_flops": {
+          "used": 4602.0,
+          "capacity": 126800.0,
+          "percent": 3.63
+        },
+        "latches": {
+          "used": 0.0,
+          "capacity": 126800.0,
+          "percent": 0.0
+        },
+        "slices": null,
+        "bram_tiles": {
+          "used": 63.0,
+          "capacity": 135.0,
+          "percent": 46.67
+        },
+        "ramb36": {
+          "used": 63.0,
+          "capacity": 135.0,
+          "percent": 46.67
+        },
+        "ramb18": {
+          "used": 0.0,
+          "capacity": 270.0,
+          "percent": 0.0
+        },
+        "dsps": {
+          "used": 0.0,
+          "capacity": 240.0,
+          "percent": 0.0
+        },
+        "io": {
+          "used": 11.0,
+          "capacity": 210.0,
+          "percent": 5.24
+        },
+        "bufg": {
+          "used": 2.0,
+          "capacity": 32.0,
+          "percent": 6.25
+        },
+        "mmcm": {
+          "used": 1.0,
+          "capacity": 6.0,
+          "percent": 16.67
+        },
+        "pll": {
+          "used": 0.0,
+          "capacity": 6.0,
+          "percent": 0.0
+        }
+      },
+      "drc": {
+        "rules": [
+          {
+            "rule": "CFGBVS-1",
+            "severity": "Warning",
+            "description": "Missing CFGBVS and CONFIG_VOLTAGE Design Properties",
+            "count": 1
+          }
+        ],
+        "errors": 0,
+        "warnings": 1
+      },
+      "implemented": true,
+      "state": "Routed"
+    },
+    {
+      "id": "coremark_m0",
+      "workload": "coremark",
+      "mode": 0,
+      "sources": {
+        "timing": {
+          "file": "coremark_m0_timing.rpt",
+          "sha256": "6f6aacde1cd675f9884ab6c299a36ddd5731189e6377e93fc590c3727b052694"
+        },
+        "routed": {
+          "file": "coremark_m0_utilization.rpt",
+          "sha256": "0e2a09683ef37dcfed6ee83360693580055dbc947743991a0519f93f050cd7a9"
+        },
+        "synthesis": {
+          "file": "coremark_m0_synth_utilization.rpt",
+          "sha256": "45a15e5bfa41d3c635bc73a8d67c811ed19b1d45e84fba0ad95baaf8dc31d9cd"
+        },
+        "drc": {
+          "file": "coremark_m0_drc.rpt",
+          "sha256": "39607cff86e5e30a1347bedf69238f30e9c37ac5be3d62c85b1edac1570fc575"
+        }
+      },
+      "metadata": {
+        "timing": {
+          "Tool Version": "Vivado v.2021.1 (win64) Build 3247384 Thu Jun 10 19:36:33 MDT 2021",
+          "Date": "Mon Nov  9 08:00:19 2026",
+          "Design": "nexys4ddr_coremark_uart_top",
+          "Device": "7a100t-csg324",
+          "Design State": null
+        },
+        "routed": {
+          "Tool Version": "Vivado v.2021.1 (win64) Build 3247384 Thu Jun 10 19:36:33 MDT 2021",
+          "Date": "Mon Nov  9 08:00:19 2026",
+          "Design": "nexys4ddr_coremark_uart_top",
+          "Device": "7a100tcsg324-1",
+          "Design State": "Routed"
+        },
+        "synthesis": {
+          "Tool Version": "Vivado v.2021.1 (win64) Build 3247384 Thu Jun 10 19:36:33 MDT 2021",
+          "Date": "Mon Nov  9 07:57:36 2026",
+          "Design": "nexys4ddr_coremark_uart_top",
+          "Device": "7a100tcsg324-1",
+          "Design State": "Synthesized"
+        },
+        "drc": {
+          "Tool Version": "Vivado v.2021.1 (win64) Build 3247384 Thu Jun 10 19:36:33 MDT 2021",
+          "Date": "Mon Nov  9 08:00:22 2026",
+          "Design": "nexys4ddr_coremark_uart_top",
+          "Device": "xc7a100tcsg324-1",
+          "Design State": "Fully Routed"
+        }
+      },
+      "timing": {
+        "wns_ns": 5.768,
+        "tns_ns": 0.0,
+        "setup_failing": 0,
+        "setup_endpoints": 17479,
+        "whs_ns": 0.057,
+        "ths_ns": 0.0,
+        "hold_failing": 0,
+        "hold_endpoints": 17479,
+        "wpws_ns": 3.0,
+        "tpws_ns": 0.0,
+        "pulse_failing": 0,
+        "pulse_endpoints": 4997,
+        "clocks": [
+          {
+            "name": "sys_clk",
+            "period_ns": 10.0,
+            "mhz": 100.0
+          },
+          {
+            "name": "clk_out1_clk_50m_1",
+            "period_ns": 20.0,
+            "mhz": 50.0
+          },
+          {
+            "name": "clkfbout_clk_50m_1",
+            "period_ns": 10.0,
+            "mhz": 100.0
+          }
+        ],
+        "clock_mhz": 50.0,
+        "period_ns": 20.0,
+        "met": true,
+        "critical_source": "board_system/repeat_controller/reset_count_reg[0]/C",
+        "critical_destination": "board_system/system/ram/restore_index_reg_rep_0_0/ADDRARDADDR[3]",
+        "path_delay_ns": 13.37,
+        "logic_delay_ns": 1.272,
+        "route_delay_ns": 12.098,
+        "logic_levels": 4,
+        "unclocked": 0,
+        "unconstrained_internal": 0,
+        "false_path_inputs": 1,
+        "false_path_outputs": 5
+      },
+      "routed": {
+        "luts": {
+          "used": 5430.0,
+          "capacity": 63400.0,
+          "percent": 8.56
+        },
+        "logic_luts": {
+          "used": 5034.0,
+          "capacity": 63400.0,
+          "percent": 7.94
+        },
+        "memory_luts": {
+          "used": 396.0,
+          "capacity": 19000.0,
+          "percent": 2.08
+        },
+        "distributed_luts": {
+          "used": 396.0,
+          "capacity": null,
+          "percent": null
+        },
+        "registers": {
+          "used": 4455.0,
+          "capacity": 126800.0,
+          "percent": 3.51
+        },
+        "flip_flops": {
+          "used": 4455.0,
+          "capacity": 126800.0,
+          "percent": 3.51
+        },
+        "latches": {
+          "used": 0.0,
+          "capacity": 126800.0,
+          "percent": 0.0
+        },
+        "slices": {
+          "used": 1783.0,
+          "capacity": 15850.0,
+          "percent": 11.25
+        },
+        "bram_tiles": {
+          "used": 64.0,
+          "capacity": 135.0,
+          "percent": 47.41
+        },
+        "ramb36": {
+          "used": 64.0,
+          "capacity": 135.0,
+          "percent": 47.41
+        },
+        "ramb18": {
+          "used": 0.0,
+          "capacity": 270.0,
+          "percent": 0.0
+        },
+        "dsps": {
+          "used": 0.0,
+          "capacity": 240.0,
+          "percent": 0.0
+        },
+        "io": {
+          "used": 11.0,
+          "capacity": 210.0,
+          "percent": 5.24
+        },
+        "bufg": {
+          "used": 2.0,
+          "capacity": 32.0,
+          "percent": 6.25
+        },
+        "mmcm": {
+          "used": 1.0,
+          "capacity": 6.0,
+          "percent": 16.67
+        },
+        "pll": {
+          "used": 0.0,
+          "capacity": 6.0,
+          "percent": 0.0
+        }
+      },
+      "synthesis": {
+        "luts": {
+          "used": 5507.0,
+          "capacity": 63400.0,
+          "percent": 8.69
+        },
+        "logic_luts": {
+          "used": 5107.0,
+          "capacity": 63400.0,
+          "percent": 8.06
+        },
+        "memory_luts": {
+          "used": 400.0,
+          "capacity": 19000.0,
+          "percent": 2.11
+        },
+        "distributed_luts": {
+          "used": 400.0,
+          "capacity": null,
+          "percent": null
+        },
+        "registers": {
+          "used": 4454.0,
+          "capacity": 126800.0,
+          "percent": 3.51
+        },
+        "flip_flops": {
+          "used": 4454.0,
+          "capacity": 126800.0,
+          "percent": 3.51
+        },
+        "latches": {
+          "used": 0.0,
+          "capacity": 126800.0,
+          "percent": 0.0
+        },
+        "slices": null,
+        "bram_tiles": {
+          "used": 64.0,
+          "capacity": 135.0,
+          "percent": 47.41
+        },
+        "ramb36": {
+          "used": 64.0,
+          "capacity": 135.0,
+          "percent": 47.41
+        },
+        "ramb18": {
+          "used": 0.0,
+          "capacity": 270.0,
+          "percent": 0.0
+        },
+        "dsps": {
+          "used": 0.0,
+          "capacity": 240.0,
+          "percent": 0.0
+        },
+        "io": {
+          "used": 11.0,
+          "capacity": 210.0,
+          "percent": 5.24
+        },
+        "bufg": {
+          "used": 2.0,
+          "capacity": 32.0,
+          "percent": 6.25
+        },
+        "mmcm": {
+          "used": 1.0,
+          "capacity": 6.0,
+          "percent": 16.67
+        },
+        "pll": {
+          "used": 0.0,
+          "capacity": 6.0,
+          "percent": 0.0
+        }
+      },
+      "drc": {
+        "rules": [
+          {
+            "rule": "CFGBVS-1",
+            "severity": "Warning",
+            "description": "Missing CFGBVS and CONFIG_VOLTAGE Design Properties",
+            "count": 1
+          }
+        ],
+        "errors": 0,
+        "warnings": 1
+      },
+      "implemented": true,
+      "state": "Routed"
+    },
+    {
+      "id": "coremark_m1",
+      "workload": "coremark",
+      "mode": 1,
+      "sources": {
+        "timing": {
+          "file": "coremark_m1_timing.rpt",
+          "sha256": "d6ca6a9625370f94db672e4d8964a4b03b12f16e5833dd5fa37334e97243d4e9"
+        },
+        "routed": {
+          "file": "coremark_m1_utilization.rpt",
+          "sha256": "6acb747313738c8dcd88897b791f1def7cf36d12fa37234491fa72c67dc819bb"
+        },
+        "synthesis": {
+          "file": "coremark_m1_synth_utilization.rpt",
+          "sha256": "8a8c9dffff405db7aba4c3f33302db2d31d44906f1c7275fb77239d21e96eb04"
+        },
+        "drc": {
+          "file": "coremark_m1_drc.rpt",
+          "sha256": "164c630c7ba3eb46645ec4848b3d32f7e33abee946a25f05ad845797f74ed108"
+        }
+      },
+      "metadata": {
+        "timing": {
+          "Tool Version": "Vivado v.2021.1 (win64) Build 3247384 Thu Jun 10 19:36:33 MDT 2021",
+          "Date": "Mon Nov  9 08:06:51 2026",
+          "Design": "nexys4ddr_coremark_uart_top",
+          "Device": "7a100t-csg324",
+          "Design State": null
+        },
+        "routed": {
+          "Tool Version": "Vivado v.2021.1 (win64) Build 3247384 Thu Jun 10 19:36:33 MDT 2021",
+          "Date": "Mon Nov  9 08:06:51 2026",
+          "Design": "nexys4ddr_coremark_uart_top",
+          "Device": "7a100tcsg324-1",
+          "Design State": "Routed"
+        },
+        "synthesis": {
+          "Tool Version": "Vivado v.2021.1 (win64) Build 3247384 Thu Jun 10 19:36:33 MDT 2021",
+          "Date": "Mon Nov  9 08:03:46 2026",
+          "Design": "nexys4ddr_coremark_uart_top",
+          "Device": "7a100tcsg324-1",
+          "Design State": "Synthesized"
+        },
+        "drc": {
+          "Tool Version": "Vivado v.2021.1 (win64) Build 3247384 Thu Jun 10 19:36:33 MDT 2021",
+          "Date": "Mon Nov  9 08:06:53 2026",
+          "Design": "nexys4ddr_coremark_uart_top",
+          "Device": "xc7a100tcsg324-1",
+          "Design State": "Fully Routed"
+        }
+      },
+      "timing": {
+        "wns_ns": 4.799,
+        "tns_ns": 0.0,
+        "setup_failing": 0,
+        "setup_endpoints": 17654,
+        "whs_ns": 0.028,
+        "ths_ns": 0.0,
+        "hold_failing": 0,
+        "hold_endpoints": 17654,
+        "wpws_ns": 3.0,
+        "tpws_ns": 0.0,
+        "pulse_failing": 0,
+        "pulse_endpoints": 5009,
+        "clocks": [
+          {
+            "name": "sys_clk",
+            "period_ns": 10.0,
+            "mhz": 100.0
+          },
+          {
+            "name": "clk_out1_clk_50m_1",
+            "period_ns": 20.0,
+            "mhz": 50.0
+          },
+          {
+            "name": "clkfbout_clk_50m_1",
+            "period_ns": 10.0,
+            "mhz": 100.0
+          }
+        ],
+        "clock_mhz": 50.0,
+        "period_ns": 20.0,
+        "met": true,
+        "critical_source": "board_system/system/req_set_reg[1]/C",
+        "critical_destination": "board_system/system/writebacks_reg[52]/CE",
+        "path_delay_ns": 14.856,
+        "logic_delay_ns": 3.046,
+        "route_delay_ns": 11.81,
+        "logic_levels": 13,
+        "unclocked": 0,
+        "unconstrained_internal": 0,
+        "false_path_inputs": 1,
+        "false_path_outputs": 5
+      },
+      "routed": {
+        "luts": {
+          "used": 5440.0,
+          "capacity": 63400.0,
+          "percent": 8.58
+        },
+        "logic_luts": {
+          "used": 5044.0,
+          "capacity": 63400.0,
+          "percent": 7.96
+        },
+        "memory_luts": {
+          "used": 396.0,
+          "capacity": 19000.0,
+          "percent": 2.08
+        },
+        "distributed_luts": {
+          "used": 396.0,
+          "capacity": null,
+          "percent": null
+        },
+        "registers": {
+          "used": 4467.0,
+          "capacity": 126800.0,
+          "percent": 3.52
+        },
+        "flip_flops": {
+          "used": 4467.0,
+          "capacity": 126800.0,
+          "percent": 3.52
+        },
+        "latches": {
+          "used": 0.0,
+          "capacity": 126800.0,
+          "percent": 0.0
+        },
+        "slices": {
+          "used": 1837.0,
+          "capacity": 15850.0,
+          "percent": 11.59
+        },
+        "bram_tiles": {
+          "used": 64.0,
+          "capacity": 135.0,
+          "percent": 47.41
+        },
+        "ramb36": {
+          "used": 64.0,
+          "capacity": 135.0,
+          "percent": 47.41
+        },
+        "ramb18": {
+          "used": 0.0,
+          "capacity": 270.0,
+          "percent": 0.0
+        },
+        "dsps": {
+          "used": 0.0,
+          "capacity": 240.0,
+          "percent": 0.0
+        },
+        "io": {
+          "used": 11.0,
+          "capacity": 210.0,
+          "percent": 5.24
+        },
+        "bufg": {
+          "used": 2.0,
+          "capacity": 32.0,
+          "percent": 6.25
+        },
+        "mmcm": {
+          "used": 1.0,
+          "capacity": 6.0,
+          "percent": 16.67
+        },
+        "pll": {
+          "used": 0.0,
+          "capacity": 6.0,
+          "percent": 0.0
+        }
+      },
+      "synthesis": {
+        "luts": {
+          "used": 5510.0,
+          "capacity": 63400.0,
+          "percent": 8.69
+        },
+        "logic_luts": {
+          "used": 5110.0,
+          "capacity": 63400.0,
+          "percent": 8.06
+        },
+        "memory_luts": {
+          "used": 400.0,
+          "capacity": 19000.0,
+          "percent": 2.11
+        },
+        "distributed_luts": {
+          "used": 400.0,
+          "capacity": null,
+          "percent": null
+        },
+        "registers": {
+          "used": 4466.0,
+          "capacity": 126800.0,
+          "percent": 3.52
+        },
+        "flip_flops": {
+          "used": 4466.0,
+          "capacity": 126800.0,
+          "percent": 3.52
+        },
+        "latches": {
+          "used": 0.0,
+          "capacity": 126800.0,
+          "percent": 0.0
+        },
+        "slices": null,
+        "bram_tiles": {
+          "used": 64.0,
+          "capacity": 135.0,
+          "percent": 47.41
+        },
+        "ramb36": {
+          "used": 64.0,
+          "capacity": 135.0,
+          "percent": 47.41
+        },
+        "ramb18": {
+          "used": 0.0,
+          "capacity": 270.0,
+          "percent": 0.0
+        },
+        "dsps": {
+          "used": 0.0,
+          "capacity": 240.0,
+          "percent": 0.0
+        },
+        "io": {
+          "used": 11.0,
+          "capacity": 210.0,
+          "percent": 5.24
+        },
+        "bufg": {
+          "used": 2.0,
+          "capacity": 32.0,
+          "percent": 6.25
+        },
+        "mmcm": {
+          "used": 1.0,
+          "capacity": 6.0,
+          "percent": 16.67
+        },
+        "pll": {
+          "used": 0.0,
+          "capacity": 6.0,
+          "percent": 0.0
+        }
+      },
+      "drc": {
+        "rules": [
+          {
+            "rule": "CFGBVS-1",
+            "severity": "Warning",
+            "description": "Missing CFGBVS and CONFIG_VOLTAGE Design Properties",
+            "count": 1
+          }
+        ],
+        "errors": 0,
+        "warnings": 1
+      },
+      "implemented": true,
+      "state": "Routed"
+    },
+    {
+      "id": "coremark_m2",
+      "workload": "coremark",
+      "mode": 2,
+      "sources": {
+        "timing": {
+          "file": "coremark_m2_timing.rpt",
+          "sha256": "a47b23dd53a9cf7492512d22f6444e23534d72967110abf019fb1db43f2b5b27"
+        },
+        "routed": {
+          "file": "coremark_m2_utilization.rpt",
+          "sha256": "9f072b1b42ce220b565013cdce859e786af8872853ca1e88997d916ca194c4ca"
+        },
+        "synthesis": {
+          "file": "coremark_m2_synth_utilization.rpt",
+          "sha256": "b4e6cf37c097105b612ecebcf035424b3ad3e1bb2ca12795c20f75cafb9d5280"
+        },
+        "drc": {
+          "file": "coremark_m2_drc.rpt",
+          "sha256": "b488052977f90a45e87277f31b3c6f57c8cac682bba5bbb243964a113bb5deb9"
+        }
+      },
+      "metadata": {
+        "timing": {
+          "Tool Version": "Vivado v.2021.1 (win64) Build 3247384 Thu Jun 10 19:36:33 MDT 2021",
+          "Date": "Mon Nov  9 08:12:38 2026",
+          "Design": "nexys4ddr_coremark_uart_top",
+          "Device": "7a100t-csg324",
+          "Design State": null
+        },
+        "routed": {
+          "Tool Version": "Vivado v.2021.1 (win64) Build 3247384 Thu Jun 10 19:36:33 MDT 2021",
+          "Date": "Mon Nov  9 08:12:38 2026",
+          "Design": "nexys4ddr_coremark_uart_top",
+          "Device": "7a100tcsg324-1",
+          "Design State": "Routed"
+        },
+        "synthesis": {
+          "Tool Version": "Vivado v.2021.1 (win64) Build 3247384 Thu Jun 10 19:36:33 MDT 2021",
+          "Date": "Mon Nov  9 08:09:44 2026",
+          "Design": "nexys4ddr_coremark_uart_top",
+          "Device": "7a100tcsg324-1",
+          "Design State": "Synthesized"
+        },
+        "drc": {
+          "Tool Version": "Vivado v.2021.1 (win64) Build 3247384 Thu Jun 10 19:36:33 MDT 2021",
+          "Date": "Mon Nov  9 08:12:41 2026",
+          "Design": "nexys4ddr_coremark_uart_top",
+          "Device": "xc7a100tcsg324-1",
+          "Design State": "Fully Routed"
+        }
+      },
+      "timing": {
+        "wns_ns": 2.358,
+        "tns_ns": 0.0,
+        "setup_failing": 0,
+        "setup_endpoints": 17799,
+        "whs_ns": 0.073,
+        "ths_ns": 0.0,
+        "hold_failing": 0,
+        "hold_endpoints": 17799,
+        "wpws_ns": 3.0,
+        "tpws_ns": 0.0,
+        "pulse_failing": 0,
+        "pulse_endpoints": 5070,
+        "clocks": [
+          {
+            "name": "sys_clk",
+            "period_ns": 10.0,
+            "mhz": 100.0
+          },
+          {
+            "name": "clk_out1_clk_50m_1",
+            "period_ns": 20.0,
+            "mhz": 50.0
+          },
+          {
+            "name": "clkfbout_clk_50m_1",
+            "period_ns": 10.0,
+            "mhz": 100.0
+          }
+        ],
+        "clock_mhz": 50.0,
+        "period_ns": 20.0,
+        "met": true,
+        "critical_source": "board_system/system/req_set_reg[1]/C",
+        "critical_destination": "board_system/system/writebacks_reg[10]/CE",
+        "path_delay_ns": 17.442,
+        "logic_delay_ns": 3.096,
+        "route_delay_ns": 14.346,
+        "logic_levels": 16,
+        "unclocked": 0,
+        "unconstrained_internal": 0,
+        "false_path_inputs": 1,
+        "false_path_outputs": 6
+      },
+      "routed": {
+        "luts": {
+          "used": 5587.0,
+          "capacity": 63400.0,
+          "percent": 8.81
+        },
+        "logic_luts": {
+          "used": 5191.0,
+          "capacity": 63400.0,
+          "percent": 8.19
+        },
+        "memory_luts": {
+          "used": 396.0,
+          "capacity": 19000.0,
+          "percent": 2.08
+        },
+        "distributed_luts": {
+          "used": 396.0,
+          "capacity": null,
+          "percent": null
+        },
+        "registers": {
+          "used": 4528.0,
+          "capacity": 126800.0,
+          "percent": 3.57
+        },
+        "flip_flops": {
+          "used": 4528.0,
+          "capacity": 126800.0,
+          "percent": 3.57
+        },
+        "latches": {
+          "used": 0.0,
+          "capacity": 126800.0,
+          "percent": 0.0
+        },
+        "slices": {
+          "used": 1848.0,
+          "capacity": 15850.0,
+          "percent": 11.66
+        },
+        "bram_tiles": {
+          "used": 64.0,
+          "capacity": 135.0,
+          "percent": 47.41
+        },
+        "ramb36": {
+          "used": 64.0,
+          "capacity": 135.0,
+          "percent": 47.41
+        },
+        "ramb18": {
+          "used": 0.0,
+          "capacity": 270.0,
+          "percent": 0.0
+        },
+        "dsps": {
+          "used": 0.0,
+          "capacity": 240.0,
+          "percent": 0.0
+        },
+        "io": {
+          "used": 11.0,
+          "capacity": 210.0,
+          "percent": 5.24
+        },
+        "bufg": {
+          "used": 2.0,
+          "capacity": 32.0,
+          "percent": 6.25
+        },
+        "mmcm": {
+          "used": 1.0,
+          "capacity": 6.0,
+          "percent": 16.67
+        },
+        "pll": {
+          "used": 0.0,
+          "capacity": 6.0,
+          "percent": 0.0
+        }
+      },
+      "synthesis": {
+        "luts": {
+          "used": 5661.0,
+          "capacity": 63400.0,
+          "percent": 8.93
+        },
+        "logic_luts": {
+          "used": 5261.0,
+          "capacity": 63400.0,
+          "percent": 8.3
+        },
+        "memory_luts": {
+          "used": 400.0,
+          "capacity": 19000.0,
+          "percent": 2.11
+        },
+        "distributed_luts": {
+          "used": 400.0,
+          "capacity": null,
+          "percent": null
+        },
+        "registers": {
+          "used": 4527.0,
+          "capacity": 126800.0,
+          "percent": 3.57
+        },
+        "flip_flops": {
+          "used": 4527.0,
+          "capacity": 126800.0,
+          "percent": 3.57
+        },
+        "latches": {
+          "used": 0.0,
+          "capacity": 126800.0,
+          "percent": 0.0
+        },
+        "slices": null,
+        "bram_tiles": {
+          "used": 64.0,
+          "capacity": 135.0,
+          "percent": 47.41
+        },
+        "ramb36": {
+          "used": 64.0,
+          "capacity": 135.0,
+          "percent": 47.41
+        },
+        "ramb18": {
+          "used": 0.0,
+          "capacity": 270.0,
+          "percent": 0.0
+        },
+        "dsps": {
+          "used": 0.0,
+          "capacity": 240.0,
+          "percent": 0.0
+        },
+        "io": {
+          "used": 11.0,
+          "capacity": 210.0,
+          "percent": 5.24
+        },
+        "bufg": {
+          "used": 2.0,
+          "capacity": 32.0,
+          "percent": 6.25
+        },
+        "mmcm": {
+          "used": 1.0,
+          "capacity": 6.0,
+          "percent": 16.67
+        },
+        "pll": {
+          "used": 0.0,
+          "capacity": 6.0,
+          "percent": 0.0
+        }
+      },
+      "drc": {
+        "rules": [
+          {
+            "rule": "CFGBVS-1",
+            "severity": "Warning",
+            "description": "Missing CFGBVS and CONFIG_VOLTAGE Design Properties",
+            "count": 1
+          }
+        ],
+        "errors": 0,
+        "warnings": 1
+      },
+      "implemented": true,
+      "state": "Routed"
+    },
+    {
+      "id": "coremark_m3",
+      "workload": "coremark",
+      "mode": 3,
+      "sources": {
+        "timing": {
+          "file": "coremark_m3_timing.rpt",
+          "sha256": "28375b0d0ac364a70701fc45fbae6b23d1aa0705197fdb6fda6dae52e4366048"
+        },
+        "routed": {
+          "file": "coremark_m3_utilization.rpt",
+          "sha256": "644ebfc79294c9504b157ab385985a8053e936a27fd5d114d711d7f20a035b19"
+        },
+        "synthesis": {
+          "file": "coremark_m3_synth_utilization.rpt",
+          "sha256": "66fdc5bfee1dd67595d9a580532f80b22b0a5ad63980b02d2fd82f4af9c9b078"
+        },
+        "drc": {
+          "file": "coremark_m3_drc.rpt",
+          "sha256": "6aa719098d77b031b267d1099c17cfc5e607a8910dfbd2b463b46d129bd14882"
+        }
+      },
+      "metadata": {
+        "timing": {
+          "Tool Version": "Vivado v.2021.1 (win64) Build 3247384 Thu Jun 10 19:36:33 MDT 2021",
+          "Date": "Mon Nov  9 08:18:49 2026",
+          "Design": "nexys4ddr_coremark_uart_top",
+          "Device": "7a100t-csg324",
+          "Design State": null
+        },
+        "routed": {
+          "Tool Version": "Vivado v.2021.1 (win64) Build 3247384 Thu Jun 10 19:36:33 MDT 2021",
+          "Date": "Mon Nov  9 08:18:49 2026",
+          "Design": "nexys4ddr_coremark_uart_top",
+          "Device": "7a100tcsg324-1",
+          "Design State": "Routed"
+        },
+        "synthesis": {
+          "Tool Version": "Vivado v.2021.1 (win64) Build 3247384 Thu Jun 10 19:36:33 MDT 2021",
+          "Date": "Mon Nov  9 08:15:32 2026",
+          "Design": "nexys4ddr_coremark_uart_top",
+          "Device": "7a100tcsg324-1",
+          "Design State": "Synthesized"
+        },
+        "drc": {
+          "Tool Version": "Vivado v.2021.1 (win64) Build 3247384 Thu Jun 10 19:36:33 MDT 2021",
+          "Date": "Mon Nov  9 08:18:51 2026",
+          "Design": "nexys4ddr_coremark_uart_top",
+          "Device": "xc7a100tcsg324-1",
+          "Design State": "Fully Routed"
+        }
+      },
+      "timing": {
+        "wns_ns": 1.177,
+        "tns_ns": 0.0,
+        "setup_failing": 0,
+        "setup_endpoints": 18031,
+        "whs_ns": 0.045,
+        "ths_ns": 0.0,
+        "hold_failing": 0,
+        "hold_endpoints": 18031,
+        "wpws_ns": 3.0,
+        "tpws_ns": 0.0,
+        "pulse_failing": 0,
+        "pulse_endpoints": 5145,
+        "clocks": [
+          {
+            "name": "sys_clk",
+            "period_ns": 10.0,
+            "mhz": 100.0
+          },
+          {
+            "name": "clk_out1_clk_50m_1",
+            "period_ns": 20.0,
+            "mhz": 50.0
+          },
+          {
+            "name": "clkfbout_clk_50m_1",
+            "period_ns": 10.0,
+            "mhz": 100.0
+          }
+        ],
+        "clock_mhz": 50.0,
+        "period_ns": 20.0,
+        "met": true,
+        "critical_source": "board_system/system/req_set_reg[0]/C",
+        "critical_destination": "board_system/system/writebacks_reg[10]/CE",
+        "path_delay_ns": 18.579,
+        "logic_delay_ns": 2.938,
+        "route_delay_ns": 15.641,
+        "logic_levels": 17,
+        "unclocked": 0,
+        "unconstrained_internal": 0,
+        "false_path_inputs": 1,
+        "false_path_outputs": 9
+      },
+      "routed": {
+        "luts": {
+          "used": 5640.0,
+          "capacity": 63400.0,
+          "percent": 8.9
+        },
+        "logic_luts": {
+          "used": 5244.0,
+          "capacity": 63400.0,
+          "percent": 8.27
+        },
+        "memory_luts": {
+          "used": 396.0,
+          "capacity": 19000.0,
+          "percent": 2.08
+        },
+        "distributed_luts": {
+          "used": 396.0,
+          "capacity": null,
+          "percent": null
+        },
+        "registers": {
+          "used": 4603.0,
+          "capacity": 126800.0,
+          "percent": 3.63
+        },
+        "flip_flops": {
+          "used": 4603.0,
+          "capacity": 126800.0,
+          "percent": 3.63
+        },
+        "latches": {
+          "used": 0.0,
+          "capacity": 126800.0,
+          "percent": 0.0
+        },
+        "slices": {
+          "used": 1859.0,
+          "capacity": 15850.0,
+          "percent": 11.73
+        },
+        "bram_tiles": {
+          "used": 64.0,
+          "capacity": 135.0,
+          "percent": 47.41
+        },
+        "ramb36": {
+          "used": 64.0,
+          "capacity": 135.0,
+          "percent": 47.41
+        },
+        "ramb18": {
+          "used": 0.0,
+          "capacity": 270.0,
+          "percent": 0.0
+        },
+        "dsps": {
+          "used": 0.0,
+          "capacity": 240.0,
+          "percent": 0.0
+        },
+        "io": {
+          "used": 11.0,
+          "capacity": 210.0,
+          "percent": 5.24
+        },
+        "bufg": {
+          "used": 2.0,
+          "capacity": 32.0,
+          "percent": 6.25
+        },
+        "mmcm": {
+          "used": 1.0,
+          "capacity": 6.0,
+          "percent": 16.67
+        },
+        "pll": {
+          "used": 0.0,
+          "capacity": 6.0,
+          "percent": 0.0
+        }
+      },
+      "synthesis": {
+        "luts": {
+          "used": 5719.0,
+          "capacity": 63400.0,
+          "percent": 9.02
+        },
+        "logic_luts": {
+          "used": 5319.0,
+          "capacity": 63400.0,
+          "percent": 8.39
+        },
+        "memory_luts": {
+          "used": 400.0,
+          "capacity": 19000.0,
+          "percent": 2.11
+        },
+        "distributed_luts": {
+          "used": 400.0,
+          "capacity": null,
+          "percent": null
+        },
+        "registers": {
+          "used": 4602.0,
+          "capacity": 126800.0,
+          "percent": 3.63
+        },
+        "flip_flops": {
+          "used": 4602.0,
+          "capacity": 126800.0,
+          "percent": 3.63
+        },
+        "latches": {
+          "used": 0.0,
+          "capacity": 126800.0,
+          "percent": 0.0
+        },
+        "slices": null,
+        "bram_tiles": {
+          "used": 64.0,
+          "capacity": 135.0,
+          "percent": 47.41
+        },
+        "ramb36": {
+          "used": 64.0,
+          "capacity": 135.0,
+          "percent": 47.41
+        },
+        "ramb18": {
+          "used": 0.0,
+          "capacity": 270.0,
+          "percent": 0.0
+        },
+        "dsps": {
+          "used": 0.0,
+          "capacity": 240.0,
+          "percent": 0.0
+        },
+        "io": {
+          "used": 11.0,
+          "capacity": 210.0,
+          "percent": 5.24
+        },
+        "bufg": {
+          "used": 2.0,
+          "capacity": 32.0,
+          "percent": 6.25
+        },
+        "mmcm": {
+          "used": 1.0,
+          "capacity": 6.0,
+          "percent": 16.67
+        },
+        "pll": {
+          "used": 0.0,
+          "capacity": 6.0,
+          "percent": 0.0
+        }
+      },
+      "drc": {
+        "rules": [
+          {
+            "rule": "CFGBVS-1",
+            "severity": "Warning",
+            "description": "Missing CFGBVS and CONFIG_VOLTAGE Design Properties",
+            "count": 1
+          }
+        ],
+        "errors": 0,
+        "warnings": 1
+      },
+      "implemented": true,
+      "state": "Routed"
+    },
+    {
+      "id": "embench_m0",
+      "workload": "embench",
+      "mode": 0,
+      "sources": {
+        "timing": {
+          "file": "embench_m0_timing.rpt",
+          "sha256": "2485bcdd81c97408bb4d970fdf39afc85e84ddeff0bc9ba228e27d3d815dc8ca"
+        },
+        "routed": {
+          "file": "embench_m0_utilization.rpt",
+          "sha256": "a32b2541af30ab7846e574a9670039e07a93e6fd4f6eb0f87b54facfadaeed23"
+        },
+        "synthesis": {
+          "file": "embench_m0_synth_utilization.rpt",
+          "sha256": "886e781800d19782eb087968960b1c6e4e29424373217b7c80ff70eb53ffb447"
+        },
+        "drc": {
+          "file": "embench_m0_drc.rpt",
+          "sha256": "5c4cc80333cc34d86859b72ae881b88fa1bb3c7755127c2c1a1f6f9a8f07da8e"
+        }
+      },
+      "metadata": {
+        "timing": {
+          "Tool Version": "Vivado v.2021.1 (win64) Build 3247384 Thu Jun 10 19:36:33 MDT 2021",
+          "Date": "Mon Nov  9 08:24:31 2026",
+          "Design": "nexys4ddr_embench_uart_top",
+          "Device": "7a100t-csg324",
+          "Design State": null
+        },
+        "routed": {
+          "Tool Version": "Vivado v.2021.1 (win64) Build 3247384 Thu Jun 10 19:36:33 MDT 2021",
+          "Date": "Mon Nov  9 08:24:31 2026",
+          "Design": "nexys4ddr_embench_uart_top",
+          "Device": "7a100tcsg324-1",
+          "Design State": "Routed"
+        },
+        "synthesis": {
+          "Tool Version": "Vivado v.2021.1 (win64) Build 3247384 Thu Jun 10 19:36:33 MDT 2021",
+          "Date": "Mon Nov  9 08:21:46 2026",
+          "Design": "nexys4ddr_embench_uart_top",
+          "Device": "7a100tcsg324-1",
+          "Design State": "Synthesized"
+        },
+        "drc": {
+          "Tool Version": "Vivado v.2021.1 (win64) Build 3247384 Thu Jun 10 19:36:33 MDT 2021",
+          "Date": "Mon Nov  9 08:24:33 2026",
+          "Design": "nexys4ddr_embench_uart_top",
+          "Device": "xc7a100tcsg324-1",
+          "Design State": "Fully Routed"
+        }
+      },
+      "timing": {
+        "wns_ns": 5.652,
+        "tns_ns": 0.0,
+        "setup_failing": 0,
+        "setup_endpoints": 17479,
+        "whs_ns": 0.068,
+        "ths_ns": 0.0,
+        "hold_failing": 0,
+        "hold_endpoints": 17479,
+        "wpws_ns": 3.0,
+        "tpws_ns": 0.0,
+        "pulse_failing": 0,
+        "pulse_endpoints": 4997,
+        "clocks": [
+          {
+            "name": "sys_clk",
+            "period_ns": 10.0,
+            "mhz": 100.0
+          },
+          {
+            "name": "clk_out1_clk_50m_1",
+            "period_ns": 20.0,
+            "mhz": 50.0
+          },
+          {
+            "name": "clkfbout_clk_50m_1",
+            "period_ns": 10.0,
+            "mhz": 100.0
+          }
+        ],
+        "clock_mhz": 50.0,
+        "period_ns": 20.0,
+        "met": true,
+        "critical_source": "board_system/repeat_controller/reset_count_reg[0]/C",
+        "critical_destination": "board_system/system/ram/restore_index_reg_rep_0_18/ADDRARDADDR[13]",
+        "path_delay_ns": 13.612,
+        "logic_delay_ns": 0.952,
+        "route_delay_ns": 12.66,
+        "logic_levels": 4,
+        "unclocked": 0,
+        "unconstrained_internal": 0,
+        "false_path_inputs": 1,
+        "false_path_outputs": 5
+      },
+      "routed": {
+        "luts": {
+          "used": 5426.0,
+          "capacity": 63400.0,
+          "percent": 8.56
+        },
+        "logic_luts": {
+          "used": 5030.0,
+          "capacity": 63400.0,
+          "percent": 7.93
+        },
+        "memory_luts": {
+          "used": 396.0,
+          "capacity": 19000.0,
+          "percent": 2.08
+        },
+        "distributed_luts": {
+          "used": 396.0,
+          "capacity": null,
+          "percent": null
+        },
+        "registers": {
+          "used": 4455.0,
+          "capacity": 126800.0,
+          "percent": 3.51
+        },
+        "flip_flops": {
+          "used": 4455.0,
+          "capacity": 126800.0,
+          "percent": 3.51
+        },
+        "latches": {
+          "used": 0.0,
+          "capacity": 126800.0,
+          "percent": 0.0
+        },
+        "slices": {
+          "used": 1837.0,
+          "capacity": 15850.0,
+          "percent": 11.59
+        },
+        "bram_tiles": {
+          "used": 64.0,
+          "capacity": 135.0,
+          "percent": 47.41
+        },
+        "ramb36": {
+          "used": 64.0,
+          "capacity": 135.0,
+          "percent": 47.41
+        },
+        "ramb18": {
+          "used": 0.0,
+          "capacity": 270.0,
+          "percent": 0.0
+        },
+        "dsps": {
+          "used": 0.0,
+          "capacity": 240.0,
+          "percent": 0.0
+        },
+        "io": {
+          "used": 11.0,
+          "capacity": 210.0,
+          "percent": 5.24
+        },
+        "bufg": {
+          "used": 2.0,
+          "capacity": 32.0,
+          "percent": 6.25
+        },
+        "mmcm": {
+          "used": 1.0,
+          "capacity": 6.0,
+          "percent": 16.67
+        },
+        "pll": {
+          "used": 0.0,
+          "capacity": 6.0,
+          "percent": 0.0
+        }
+      },
+      "synthesis": {
+        "luts": {
+          "used": 5496.0,
+          "capacity": 63400.0,
+          "percent": 8.67
+        },
+        "logic_luts": {
+          "used": 5096.0,
+          "capacity": 63400.0,
+          "percent": 8.04
+        },
+        "memory_luts": {
+          "used": 400.0,
+          "capacity": 19000.0,
+          "percent": 2.11
+        },
+        "distributed_luts": {
+          "used": 400.0,
+          "capacity": null,
+          "percent": null
+        },
+        "registers": {
+          "used": 4454.0,
+          "capacity": 126800.0,
+          "percent": 3.51
+        },
+        "flip_flops": {
+          "used": 4454.0,
+          "capacity": 126800.0,
+          "percent": 3.51
+        },
+        "latches": {
+          "used": 0.0,
+          "capacity": 126800.0,
+          "percent": 0.0
+        },
+        "slices": null,
+        "bram_tiles": {
+          "used": 64.0,
+          "capacity": 135.0,
+          "percent": 47.41
+        },
+        "ramb36": {
+          "used": 64.0,
+          "capacity": 135.0,
+          "percent": 47.41
+        },
+        "ramb18": {
+          "used": 0.0,
+          "capacity": 270.0,
+          "percent": 0.0
+        },
+        "dsps": {
+          "used": 0.0,
+          "capacity": 240.0,
+          "percent": 0.0
+        },
+        "io": {
+          "used": 11.0,
+          "capacity": 210.0,
+          "percent": 5.24
+        },
+        "bufg": {
+          "used": 2.0,
+          "capacity": 32.0,
+          "percent": 6.25
+        },
+        "mmcm": {
+          "used": 1.0,
+          "capacity": 6.0,
+          "percent": 16.67
+        },
+        "pll": {
+          "used": 0.0,
+          "capacity": 6.0,
+          "percent": 0.0
+        }
+      },
+      "drc": {
+        "rules": [
+          {
+            "rule": "CFGBVS-1",
+            "severity": "Warning",
+            "description": "Missing CFGBVS and CONFIG_VOLTAGE Design Properties",
+            "count": 1
+          }
+        ],
+        "errors": 0,
+        "warnings": 1
+      },
+      "implemented": true,
+      "state": "Routed"
+    },
+    {
+      "id": "embench_m1",
+      "workload": "embench",
+      "mode": 1,
+      "sources": {
+        "timing": {
+          "file": "embench_m1_timing.rpt",
+          "sha256": "dfbce1f0e4727ebe41b7d6a1946d20dbbfedab8a0f15e323e9b6d905cad11709"
+        },
+        "routed": {
+          "file": "embench_m1_utilization.rpt",
+          "sha256": "b5fc1f3a744f7bccc1e4a5d374dee91d70a8a1dd28b132d9d94ffccd2019975d"
+        },
+        "synthesis": {
+          "file": "embench_m1_synth_utilization.rpt",
+          "sha256": "0c2707e2df270c04362c77c8b8c83de1dee564c4bb433bcb20bce8410cc63739"
+        },
+        "drc": {
+          "file": "embench_m1_drc.rpt",
+          "sha256": "c7c918e84da5f550609a797cfe7c2f8b7f5367b97a14cac88eb7c03b01f3c788"
+        }
+      },
+      "metadata": {
+        "timing": {
+          "Tool Version": "Vivado v.2021.1 (win64) Build 3247384 Thu Jun 10 19:36:33 MDT 2021",
+          "Date": "Mon Nov  9 08:30:28 2026",
+          "Design": "nexys4ddr_embench_uart_top",
+          "Device": "7a100t-csg324",
+          "Design State": null
+        },
+        "routed": {
+          "Tool Version": "Vivado v.2021.1 (win64) Build 3247384 Thu Jun 10 19:36:33 MDT 2021",
+          "Date": "Mon Nov  9 08:30:28 2026",
+          "Design": "nexys4ddr_embench_uart_top",
+          "Device": "7a100tcsg324-1",
+          "Design State": "Routed"
+        },
+        "synthesis": {
+          "Tool Version": "Vivado v.2021.1 (win64) Build 3247384 Thu Jun 10 19:36:33 MDT 2021",
+          "Date": "Mon Nov  9 08:27:27 2026",
+          "Design": "nexys4ddr_embench_uart_top",
+          "Device": "7a100tcsg324-1",
+          "Design State": "Synthesized"
+        },
+        "drc": {
+          "Tool Version": "Vivado v.2021.1 (win64) Build 3247384 Thu Jun 10 19:36:33 MDT 2021",
+          "Date": "Mon Nov  9 08:30:31 2026",
+          "Design": "nexys4ddr_embench_uart_top",
+          "Device": "xc7a100tcsg324-1",
+          "Design State": "Fully Routed"
+        }
+      },
+      "timing": {
+        "wns_ns": 5.364,
+        "tns_ns": 0.0,
+        "setup_failing": 0,
+        "setup_endpoints": 17648,
+        "whs_ns": 0.101,
+        "ths_ns": 0.0,
+        "hold_failing": 0,
+        "hold_endpoints": 17648,
+        "wpws_ns": 3.0,
+        "tpws_ns": 0.0,
+        "pulse_failing": 0,
+        "pulse_endpoints": 5007,
+        "clocks": [
+          {
+            "name": "sys_clk",
+            "period_ns": 10.0,
+            "mhz": 100.0
+          },
+          {
+            "name": "clk_out1_clk_50m_1",
+            "period_ns": 20.0,
+            "mhz": 50.0
+          },
+          {
+            "name": "clkfbout_clk_50m_1",
+            "period_ns": 10.0,
+            "mhz": 100.0
+          }
+        ],
+        "clock_mhz": 50.0,
+        "period_ns": 20.0,
+        "met": true,
+        "critical_source": "board_system/system/req_set_reg[1]/C",
+        "critical_destination": "board_system/system/evictions_reg[0]/CE",
+        "path_delay_ns": 14.308,
+        "logic_delay_ns": 3.134,
+        "route_delay_ns": 11.174,
+        "logic_levels": 13,
+        "unclocked": 0,
+        "unconstrained_internal": 0,
+        "false_path_inputs": 1,
+        "false_path_outputs": 5
+      },
+      "routed": {
+        "luts": {
+          "used": 5422.0,
+          "capacity": 63400.0,
+          "percent": 8.55
+        },
+        "logic_luts": {
+          "used": 5026.0,
+          "capacity": 63400.0,
+          "percent": 7.93
+        },
+        "memory_luts": {
+          "used": 396.0,
+          "capacity": 19000.0,
+          "percent": 2.08
+        },
+        "distributed_luts": {
+          "used": 396.0,
+          "capacity": null,
+          "percent": null
+        },
+        "registers": {
+          "used": 4465.0,
+          "capacity": 126800.0,
+          "percent": 3.52
+        },
+        "flip_flops": {
+          "used": 4465.0,
+          "capacity": 126800.0,
+          "percent": 3.52
+        },
+        "latches": {
+          "used": 0.0,
+          "capacity": 126800.0,
+          "percent": 0.0
+        },
+        "slices": {
+          "used": 1783.0,
+          "capacity": 15850.0,
+          "percent": 11.25
+        },
+        "bram_tiles": {
+          "used": 64.0,
+          "capacity": 135.0,
+          "percent": 47.41
+        },
+        "ramb36": {
+          "used": 64.0,
+          "capacity": 135.0,
+          "percent": 47.41
+        },
+        "ramb18": {
+          "used": 0.0,
+          "capacity": 270.0,
+          "percent": 0.0
+        },
+        "dsps": {
+          "used": 0.0,
+          "capacity": 240.0,
+          "percent": 0.0
+        },
+        "io": {
+          "used": 11.0,
+          "capacity": 210.0,
+          "percent": 5.24
+        },
+        "bufg": {
+          "used": 2.0,
+          "capacity": 32.0,
+          "percent": 6.25
+        },
+        "mmcm": {
+          "used": 1.0,
+          "capacity": 6.0,
+          "percent": 16.67
+        },
+        "pll": {
+          "used": 0.0,
+          "capacity": 6.0,
+          "percent": 0.0
+        }
+      },
+      "synthesis": {
+        "luts": {
+          "used": 5493.0,
+          "capacity": 63400.0,
+          "percent": 8.66
+        },
+        "logic_luts": {
+          "used": 5093.0,
+          "capacity": 63400.0,
+          "percent": 8.03
+        },
+        "memory_luts": {
+          "used": 400.0,
+          "capacity": 19000.0,
+          "percent": 2.11
+        },
+        "distributed_luts": {
+          "used": 400.0,
+          "capacity": null,
+          "percent": null
+        },
+        "registers": {
+          "used": 4464.0,
+          "capacity": 126800.0,
+          "percent": 3.52
+        },
+        "flip_flops": {
+          "used": 4464.0,
+          "capacity": 126800.0,
+          "percent": 3.52
+        },
+        "latches": {
+          "used": 0.0,
+          "capacity": 126800.0,
+          "percent": 0.0
+        },
+        "slices": null,
+        "bram_tiles": {
+          "used": 64.0,
+          "capacity": 135.0,
+          "percent": 47.41
+        },
+        "ramb36": {
+          "used": 64.0,
+          "capacity": 135.0,
+          "percent": 47.41
+        },
+        "ramb18": {
+          "used": 0.0,
+          "capacity": 270.0,
+          "percent": 0.0
+        },
+        "dsps": {
+          "used": 0.0,
+          "capacity": 240.0,
+          "percent": 0.0
+        },
+        "io": {
+          "used": 11.0,
+          "capacity": 210.0,
+          "percent": 5.24
+        },
+        "bufg": {
+          "used": 2.0,
+          "capacity": 32.0,
+          "percent": 6.25
+        },
+        "mmcm": {
+          "used": 1.0,
+          "capacity": 6.0,
+          "percent": 16.67
+        },
+        "pll": {
+          "used": 0.0,
+          "capacity": 6.0,
+          "percent": 0.0
+        }
+      },
+      "drc": {
+        "rules": [
+          {
+            "rule": "CFGBVS-1",
+            "severity": "Warning",
+            "description": "Missing CFGBVS and CONFIG_VOLTAGE Design Properties",
+            "count": 1
+          }
+        ],
+        "errors": 0,
+        "warnings": 1
+      },
+      "implemented": true,
+      "state": "Routed"
+    },
+    {
+      "id": "embench_m2",
+      "workload": "embench",
+      "mode": 2,
+      "sources": {
+        "timing": {
+          "file": "embench_m2_timing.rpt",
+          "sha256": "db2c420ee768a31dffba43ff511887f8fef26e24eb7e03ac9d9d43bde3c56cc4"
+        },
+        "routed": {
+          "file": "embench_m2_utilization.rpt",
+          "sha256": "c0fbc347a4c8e9995a6b7a4077920592416807819298be1e509d101de4fdfa1a"
+        },
+        "synthesis": {
+          "file": "embench_m2_synth_utilization.rpt",
+          "sha256": "7507a0193e74b8ab268dedb1f1b178ecfdc049669fc4b7fdae24d0880c4b0106"
+        },
+        "drc": {
+          "file": "embench_m2_drc.rpt",
+          "sha256": "b56fa6cecaee32d59e9a797c67d14b33ed5f5e28a78e533f72e52bb14b1d7bf9"
+        }
+      },
+      "metadata": {
+        "timing": {
+          "Tool Version": "Vivado v.2021.1 (win64) Build 3247384 Thu Jun 10 19:36:33 MDT 2021",
+          "Date": "Mon Nov  9 08:36:33 2026",
+          "Design": "nexys4ddr_embench_uart_top",
+          "Device": "7a100t-csg324",
+          "Design State": null
+        },
+        "routed": {
+          "Tool Version": "Vivado v.2021.1 (win64) Build 3247384 Thu Jun 10 19:36:33 MDT 2021",
+          "Date": "Mon Nov  9 08:36:33 2026",
+          "Design": "nexys4ddr_embench_uart_top",
+          "Device": "7a100tcsg324-1",
+          "Design State": "Routed"
+        },
+        "synthesis": {
+          "Tool Version": "Vivado v.2021.1 (win64) Build 3247384 Thu Jun 10 19:36:33 MDT 2021",
+          "Date": "Mon Nov  9 08:33:28 2026",
+          "Design": "nexys4ddr_embench_uart_top",
+          "Device": "7a100tcsg324-1",
+          "Design State": "Synthesized"
+        },
+        "drc": {
+          "Tool Version": "Vivado v.2021.1 (win64) Build 3247384 Thu Jun 10 19:36:33 MDT 2021",
+          "Date": "Mon Nov  9 08:36:35 2026",
+          "Design": "nexys4ddr_embench_uart_top",
+          "Device": "xc7a100tcsg324-1",
+          "Design State": "Fully Routed"
+        }
+      },
+      "timing": {
+        "wns_ns": 0.376,
+        "tns_ns": 0.0,
+        "setup_failing": 0,
+        "setup_endpoints": 17793,
+        "whs_ns": 0.097,
+        "ths_ns": 0.0,
+        "hold_failing": 0,
+        "hold_endpoints": 17793,
+        "wpws_ns": 3.0,
+        "tpws_ns": 0.0,
+        "pulse_failing": 0,
+        "pulse_endpoints": 5068,
+        "clocks": [
+          {
+            "name": "sys_clk",
+            "period_ns": 10.0,
+            "mhz": 100.0
+          },
+          {
+            "name": "clk_out1_clk_50m_1",
+            "period_ns": 20.0,
+            "mhz": 50.0
+          },
+          {
+            "name": "clkfbout_clk_50m_1",
+            "period_ns": 10.0,
+            "mhz": 100.0
+          }
+        ],
+        "clock_mhz": 50.0,
+        "period_ns": 20.0,
+        "met": true,
+        "critical_source": "board_system/system/req_set_reg[0]/C",
+        "critical_destination": "board_system/system/writebacks_reg[4]/CE",
+        "path_delay_ns": 19.147,
+        "logic_delay_ns": 3.313,
+        "route_delay_ns": 15.834,
+        "logic_levels": 17,
+        "unclocked": 0,
+        "unconstrained_internal": 0,
+        "false_path_inputs": 1,
+        "false_path_outputs": 6
+      },
+      "routed": {
+        "luts": {
+          "used": 5566.0,
+          "capacity": 63400.0,
+          "percent": 8.78
+        },
+        "logic_luts": {
+          "used": 5170.0,
+          "capacity": 63400.0,
+          "percent": 8.15
+        },
+        "memory_luts": {
+          "used": 396.0,
+          "capacity": 19000.0,
+          "percent": 2.08
+        },
+        "distributed_luts": {
+          "used": 396.0,
+          "capacity": null,
+          "percent": null
+        },
+        "registers": {
+          "used": 4526.0,
+          "capacity": 126800.0,
+          "percent": 3.57
+        },
+        "flip_flops": {
+          "used": 4526.0,
+          "capacity": 126800.0,
+          "percent": 3.57
+        },
+        "latches": {
+          "used": 0.0,
+          "capacity": 126800.0,
+          "percent": 0.0
+        },
+        "slices": {
+          "used": 1817.0,
+          "capacity": 15850.0,
+          "percent": 11.46
+        },
+        "bram_tiles": {
+          "used": 64.0,
+          "capacity": 135.0,
+          "percent": 47.41
+        },
+        "ramb36": {
+          "used": 64.0,
+          "capacity": 135.0,
+          "percent": 47.41
+        },
+        "ramb18": {
+          "used": 0.0,
+          "capacity": 270.0,
+          "percent": 0.0
+        },
+        "dsps": {
+          "used": 0.0,
+          "capacity": 240.0,
+          "percent": 0.0
+        },
+        "io": {
+          "used": 11.0,
+          "capacity": 210.0,
+          "percent": 5.24
+        },
+        "bufg": {
+          "used": 2.0,
+          "capacity": 32.0,
+          "percent": 6.25
+        },
+        "mmcm": {
+          "used": 1.0,
+          "capacity": 6.0,
+          "percent": 16.67
+        },
+        "pll": {
+          "used": 0.0,
+          "capacity": 6.0,
+          "percent": 0.0
+        }
+      },
+      "synthesis": {
+        "luts": {
+          "used": 5633.0,
+          "capacity": 63400.0,
+          "percent": 8.88
+        },
+        "logic_luts": {
+          "used": 5233.0,
+          "capacity": 63400.0,
+          "percent": 8.25
+        },
+        "memory_luts": {
+          "used": 400.0,
+          "capacity": 19000.0,
+          "percent": 2.11
+        },
+        "distributed_luts": {
+          "used": 400.0,
+          "capacity": null,
+          "percent": null
+        },
+        "registers": {
+          "used": 4525.0,
+          "capacity": 126800.0,
+          "percent": 3.57
+        },
+        "flip_flops": {
+          "used": 4525.0,
+          "capacity": 126800.0,
+          "percent": 3.57
+        },
+        "latches": {
+          "used": 0.0,
+          "capacity": 126800.0,
+          "percent": 0.0
+        },
+        "slices": null,
+        "bram_tiles": {
+          "used": 64.0,
+          "capacity": 135.0,
+          "percent": 47.41
+        },
+        "ramb36": {
+          "used": 64.0,
+          "capacity": 135.0,
+          "percent": 47.41
+        },
+        "ramb18": {
+          "used": 0.0,
+          "capacity": 270.0,
+          "percent": 0.0
+        },
+        "dsps": {
+          "used": 0.0,
+          "capacity": 240.0,
+          "percent": 0.0
+        },
+        "io": {
+          "used": 11.0,
+          "capacity": 210.0,
+          "percent": 5.24
+        },
+        "bufg": {
+          "used": 2.0,
+          "capacity": 32.0,
+          "percent": 6.25
+        },
+        "mmcm": {
+          "used": 1.0,
+          "capacity": 6.0,
+          "percent": 16.67
+        },
+        "pll": {
+          "used": 0.0,
+          "capacity": 6.0,
+          "percent": 0.0
+        }
+      },
+      "drc": {
+        "rules": [
+          {
+            "rule": "CFGBVS-1",
+            "severity": "Warning",
+            "description": "Missing CFGBVS and CONFIG_VOLTAGE Design Properties",
+            "count": 1
+          }
+        ],
+        "errors": 0,
+        "warnings": 1
+      },
+      "implemented": true,
+      "state": "Routed"
+    },
+    {
+      "id": "embench_m3",
+      "workload": "embench",
+      "mode": 3,
+      "sources": {
+        "synthesis": {
+          "file": "embench_m3_synth_utilization.rpt",
+          "sha256": "acfd10b121f4c75158241c456eb9cd02c0a65a6bb93b9e4b78115493e5c26a75"
+        }
+      },
+      "metadata": {
+        "synthesis": {
+          "Tool Version": "Vivado v.2021.1 (win64) Build 3247384 Thu Jun 10 19:36:33 MDT 2021",
+          "Date": "Mon Nov  9 08:39:25 2026",
+          "Design": "nexys4ddr_embench_uart_top",
+          "Device": "7a100tcsg324-1",
+          "Design State": "Synthesized"
+        }
+      },
+      "timing": null,
+      "routed": null,
+      "synthesis": {
+        "luts": {
+          "used": 5727.0,
+          "capacity": 63400.0,
+          "percent": 9.03
+        },
+        "logic_luts": {
+          "used": 5327.0,
+          "capacity": 63400.0,
+          "percent": 8.4
+        },
+        "memory_luts": {
+          "used": 400.0,
+          "capacity": 19000.0,
+          "percent": 2.11
+        },
+        "distributed_luts": {
+          "used": 400.0,
+          "capacity": null,
+          "percent": null
+        },
+        "registers": {
+          "used": 4598.0,
+          "capacity": 126800.0,
+          "percent": 3.63
+        },
+        "flip_flops": {
+          "used": 4598.0,
+          "capacity": 126800.0,
+          "percent": 3.63
+        },
+        "latches": {
+          "used": 0.0,
+          "capacity": 126800.0,
+          "percent": 0.0
+        },
+        "slices": null,
+        "bram_tiles": {
+          "used": 64.0,
+          "capacity": 135.0,
+          "percent": 47.41
+        },
+        "ramb36": {
+          "used": 64.0,
+          "capacity": 135.0,
+          "percent": 47.41
+        },
+        "ramb18": {
+          "used": 0.0,
+          "capacity": 270.0,
+          "percent": 0.0
+        },
+        "dsps": {
+          "used": 0.0,
+          "capacity": 240.0,
+          "percent": 0.0
+        },
+        "io": {
+          "used": 11.0,
+          "capacity": 210.0,
+          "percent": 5.24
+        },
+        "bufg": {
+          "used": 2.0,
+          "capacity": 32.0,
+          "percent": 6.25
+        },
+        "mmcm": {
+          "used": 1.0,
+          "capacity": 6.0,
+          "percent": 16.67
+        },
+        "pll": {
+          "used": 0.0,
+          "capacity": 6.0,
+          "percent": 0.0
+        }
+      },
+      "drc": null,
+      "implemented": false,
+      "state": "Synthesis only"
+    }
+  ]
+}

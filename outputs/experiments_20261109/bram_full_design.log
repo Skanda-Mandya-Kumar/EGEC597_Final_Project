@@ -1,0 +1,694 @@
+#-----------------------------------------------------------
+# Vivado v2021.1 (64-bit)
+# SW Build 3247384 on Thu Jun 10 19:36:33 MDT 2021
+# IP Build 3246043 on Fri Jun 11 00:30:35 MDT 2021
+# Start of session at: Mon Nov  9 07:24:15 2026
+# Process ID: 4588
+# Current directory: C:/Xilinx/Vivado/2021.1/bin
+# Command line: vivado.exe -mode batch -nojournal -log C:/Users/SKANDA MK/Documents/Codex/2026-10-01/take/outputs/experiments_20261109/bram_full_design.log -source C:/Users/SKANDA MK/Documents/Codex/2026-10-01/take/outputs/experiments_20261109/check_bram_design.tcl
+# Log file: C:/Users/SKANDA MK/Documents/Codex/2026-10-01/take/outputs/experiments_20261109/bram_full_design.log
+# Journal file: 
+#-----------------------------------------------------------
+CRITICAL WARNING: [Common 17-741] No write access right to the local Tcl store at 'C'. XilinxTclStore is reverted to the installation area. If you want to use local Tcl Store, please change the access right and relaunch Vivado.
+source {C:/Users/SKANDA MK/Documents/Codex/2026-10-01/take/outputs/experiments_20261109/check_bram_design.tcl}
+# set root {C:/Users/SKANDA MK/Documents/Codex/2026-10-01/take}
+# set project [file join $root PicoRV32_Project]
+# set out [file join $root outputs experiments_20261109 bram_verification]
+# file mkdir $out
+# create_project -in_memory -part xc7a100tcsg324-1
+# set files {}
+# foreach name {picorv32 backing_memory cache_security_monitor benchmark_repeat soc_top uart_tx uart_metrics nexys4ddr_uart_top nexys4ddr_aes_uart_top} {
+#  lappend files [file join $project rtl ${name}.v]
+# }
+# set ip [file join $project picorv32_demo picorv32_demo.gen sources_1 ip clk_50m]
+# lappend files [file join $ip clk_50m.v] [file join $ip clk_50m_clk_wiz.v]
+# read_verilog $files
+# synth_design -top nexys4ddr_aes_uart_top -part xc7a100tcsg324-1 -generic {SECURITY_MODE=0 AUTO_REPEAT=1 POLICY=0}
+Command: synth_design -top nexys4ddr_aes_uart_top -part xc7a100tcsg324-1 -generic {SECURITY_MODE=0 AUTO_REPEAT=1 POLICY=0}
+Starting synth_design
+Attempting to get a license for feature 'Synthesis' and/or device 'xc7a100t'
+INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xc7a100t'
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 2 processes.
+INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
+INFO: [Synth 8-7075] Helper process launched with PID 26404
+---------------------------------------------------------------------------------
+Starting Synthesize : Time (s): cpu = 00:00:06 ; elapsed = 00:00:07 . Memory (MB): peak = 1136.656 ; gain = 0.000
+---------------------------------------------------------------------------------
+INFO: [Synth 8-6157] synthesizing module 'nexys4ddr_aes_uart_top' [C:/Users/SKANDA MK/Documents/Codex/2026-10-01/take/PicoRV32_Project/rtl/nexys4ddr_aes_uart_top.v:1]
+	Parameter SECURITY_MODE bound to: 0 - type: integer 
+	Parameter POLICY bound to: 0 - type: integer 
+	Parameter AUTO_REPEAT bound to: 1 - type: integer 
+INFO: [Synth 8-6157] synthesizing module 'nexys4ddr_uart_top' [C:/Users/SKANDA MK/Documents/Codex/2026-10-01/take/PicoRV32_Project/rtl/nexys4ddr_uart_top.v:2]
+	Parameter WORKLOAD_ID bound to: 1 - type: integer 
+	Parameter SETS bound to: 16 - type: integer 
+	Parameter WAYS bound to: 4 - type: integer 
+	Parameter LINE_BYTES bound to: 16 - type: integer 
+	Parameter POLICY bound to: 0 - type: integer 
+	Parameter MEMORY_LATENCY bound to: 10 - type: integer 
+	Parameter SECURITY_MODE bound to: 0 - type: integer 
+	Parameter DOMAIN_BIT bound to: 16 - type: integer 
+	Parameter PARTITION_WAYS bound to: 2 - type: integer 
+	Parameter SEC_WINDOW bound to: 128 - type: integer 
+	Parameter SEC_MISS_LIMIT bound to: 64 - type: integer 
+	Parameter SEC_EVICT_LIMIT bound to: 16 - type: integer 
+	Parameter SEC_QUIET_WINDOWS bound to: 3 - type: integer 
+	Parameter AUTO_REPEAT bound to: 1 - type: integer 
+	Parameter REPEAT_HOLD_CYCLES bound to: 100000000 - type: integer 
+	Parameter FIRMWARE_FILE bound to: C:/Users/SKANDA MK/Documents/Codex/2026-10-01/take/PicoRV32_Project/benchmarks/fpga_images/aes_like/firmware.mem - type: string 
+INFO: [Synth 8-6157] synthesizing module 'clk_50m' [C:/Users/SKANDA MK/Documents/Codex/2026-10-01/take/PicoRV32_Project/picorv32_demo/picorv32_demo.gen/sources_1/ip/clk_50m/clk_50m.v:70]
+INFO: [Synth 8-6157] synthesizing module 'clk_50m_clk_wiz' [C:/Users/SKANDA MK/Documents/Codex/2026-10-01/take/PicoRV32_Project/picorv32_demo/picorv32_demo.gen/sources_1/ip/clk_50m/clk_50m_clk_wiz.v:68]
+INFO: [Synth 8-6157] synthesizing module 'IBUF' [C:/Xilinx/Vivado/2021.1/scripts/rt/data/unisim_comp.v:51657]
+INFO: [Synth 8-6155] done synthesizing module 'IBUF' (1#1) [C:/Xilinx/Vivado/2021.1/scripts/rt/data/unisim_comp.v:51657]
+INFO: [Synth 8-6157] synthesizing module 'MMCME2_ADV' [C:/Xilinx/Vivado/2021.1/scripts/rt/data/unisim_comp.v:59963]
+	Parameter BANDWIDTH bound to: OPTIMIZED - type: string 
+	Parameter CLKFBOUT_MULT_F bound to: 10.000000 - type: double 
+	Parameter CLKFBOUT_PHASE bound to: 0.000000 - type: double 
+	Parameter CLKFBOUT_USE_FINE_PS bound to: FALSE - type: string 
+	Parameter CLKIN1_PERIOD bound to: 10.000000 - type: double 
+	Parameter CLKOUT0_DIVIDE_F bound to: 20.000000 - type: double 
+	Parameter CLKOUT0_DUTY_CYCLE bound to: 0.500000 - type: double 
+	Parameter CLKOUT0_PHASE bound to: 0.000000 - type: double 
+	Parameter CLKOUT0_USE_FINE_PS bound to: FALSE - type: string 
+	Parameter CLKOUT4_CASCADE bound to: FALSE - type: string 
+	Parameter COMPENSATION bound to: ZHOLD - type: string 
+	Parameter DIVCLK_DIVIDE bound to: 1 - type: integer 
+	Parameter STARTUP_WAIT bound to: FALSE - type: string 
+INFO: [Synth 8-6155] done synthesizing module 'MMCME2_ADV' (2#1) [C:/Xilinx/Vivado/2021.1/scripts/rt/data/unisim_comp.v:59963]
+INFO: [Synth 8-6157] synthesizing module 'BUFG' [C:/Xilinx/Vivado/2021.1/scripts/rt/data/unisim_comp.v:1083]
+INFO: [Synth 8-6155] done synthesizing module 'BUFG' (3#1) [C:/Xilinx/Vivado/2021.1/scripts/rt/data/unisim_comp.v:1083]
+INFO: [Synth 8-6155] done synthesizing module 'clk_50m_clk_wiz' (4#1) [C:/Users/SKANDA MK/Documents/Codex/2026-10-01/take/PicoRV32_Project/picorv32_demo/picorv32_demo.gen/sources_1/ip/clk_50m/clk_50m_clk_wiz.v:68]
+INFO: [Synth 8-6155] done synthesizing module 'clk_50m' (5#1) [C:/Users/SKANDA MK/Documents/Codex/2026-10-01/take/PicoRV32_Project/picorv32_demo/picorv32_demo.gen/sources_1/ip/clk_50m/clk_50m.v:70]
+INFO: [Synth 8-6157] synthesizing module 'benchmark_repeat' [C:/Users/SKANDA MK/Documents/Codex/2026-10-01/take/PicoRV32_Project/rtl/benchmark_repeat.v:3]
+	Parameter ENABLE bound to: 1 - type: integer 
+	Parameter HOLD_CYCLES bound to: 100000000 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'benchmark_repeat' (6#1) [C:/Users/SKANDA MK/Documents/Codex/2026-10-01/take/PicoRV32_Project/rtl/benchmark_repeat.v:3]
+INFO: [Synth 8-6157] synthesizing module 'soc_top' [C:/Users/SKANDA MK/Documents/Codex/2026-10-01/take/PicoRV32_Project/rtl/soc_top.v:2]
+	Parameter SETS bound to: 16 - type: integer 
+	Parameter WAYS bound to: 4 - type: integer 
+	Parameter LINE_BYTES bound to: 16 - type: integer 
+	Parameter POLICY bound to: 0 - type: integer 
+	Parameter MEMORY_LATENCY bound to: 10 - type: integer 
+	Parameter MEMORY_BYTES bound to: 131072 - type: integer 
+	Parameter RESTORE_MEMORY bound to: 1 - type: integer 
+	Parameter SECURITY_MODE bound to: 0 - type: integer 
+	Parameter DOMAIN_BIT bound to: 16 - type: integer 
+	Parameter PARTITION_WAYS bound to: 2 - type: integer 
+	Parameter SEC_WINDOW bound to: 128 - type: integer 
+	Parameter SEC_MISS_LIMIT bound to: 64 - type: integer 
+	Parameter SEC_EVICT_LIMIT bound to: 16 - type: integer 
+	Parameter SEC_QUIET_WINDOWS bound to: 3 - type: integer 
+	Parameter FIRMWARE_FILE bound to: C:/Users/SKANDA MK/Documents/Codex/2026-10-01/take/PicoRV32_Project/benchmarks/fpga_images/aes_like/firmware.mem - type: string 
+INFO: [Synth 8-6157] synthesizing module 'picorv32' [C:/Users/SKANDA MK/Documents/Codex/2026-10-01/take/PicoRV32_Project/rtl/picorv32.v:62]
+	Parameter PROGADDR_RESET bound to: 32'b00000000000000000000000000000000 
+WARNING: [Synth 8-151] case item 1'b0 is unreachable [C:/Users/SKANDA MK/Documents/Codex/2026-10-01/take/PicoRV32_Project/rtl/picorv32.v:1269]
+WARNING: [Synth 8-151] case item 1'b0 is unreachable [C:/Users/SKANDA MK/Documents/Codex/2026-10-01/take/PicoRV32_Project/rtl/picorv32.v:1315]
+INFO: [Synth 8-155] case statement is not full and has no default [C:/Users/SKANDA MK/Documents/Codex/2026-10-01/take/PicoRV32_Project/rtl/picorv32.v:1315]
+WARNING: [Synth 8-151] case item 1'b0 is unreachable [C:/Users/SKANDA MK/Documents/Codex/2026-10-01/take/PicoRV32_Project/rtl/picorv32.v:1498]
+INFO: [Synth 8-155] case statement is not full and has no default [C:/Users/SKANDA MK/Documents/Codex/2026-10-01/take/PicoRV32_Project/rtl/picorv32.v:1498]
+WARNING: [Synth 8-151] case item 1'b0 is unreachable [C:/Users/SKANDA MK/Documents/Codex/2026-10-01/take/PicoRV32_Project/rtl/picorv32.v:1584]
+WARNING: [Synth 8-151] case item 1'b0 is unreachable [C:/Users/SKANDA MK/Documents/Codex/2026-10-01/take/PicoRV32_Project/rtl/picorv32.v:1584]
+WARNING: [Synth 8-151] case item 1'b0 is unreachable [C:/Users/SKANDA MK/Documents/Codex/2026-10-01/take/PicoRV32_Project/rtl/picorv32.v:1584]
+WARNING: [Synth 8-151] case item 1'b0 is unreachable [C:/Users/SKANDA MK/Documents/Codex/2026-10-01/take/PicoRV32_Project/rtl/picorv32.v:1584]
+WARNING: [Synth 8-151] case item 1'b0 is unreachable [C:/Users/SKANDA MK/Documents/Codex/2026-10-01/take/PicoRV32_Project/rtl/picorv32.v:1584]
+INFO: [Synth 8-6155] done synthesizing module 'picorv32' (7#1) [C:/Users/SKANDA MK/Documents/Codex/2026-10-01/take/PicoRV32_Project/rtl/picorv32.v:62]
+WARNING: [Synth 8-7071] port 'mem_la_read' of module 'picorv32' is unconnected for instance 'cpu' [C:/Users/SKANDA MK/Documents/Codex/2026-10-01/take/PicoRV32_Project/rtl/soc_top.v:23]
+WARNING: [Synth 8-7071] port 'mem_la_write' of module 'picorv32' is unconnected for instance 'cpu' [C:/Users/SKANDA MK/Documents/Codex/2026-10-01/take/PicoRV32_Project/rtl/soc_top.v:23]
+WARNING: [Synth 8-7071] port 'mem_la_addr' of module 'picorv32' is unconnected for instance 'cpu' [C:/Users/SKANDA MK/Documents/Codex/2026-10-01/take/PicoRV32_Project/rtl/soc_top.v:23]
+WARNING: [Synth 8-7071] port 'mem_la_wdata' of module 'picorv32' is unconnected for instance 'cpu' [C:/Users/SKANDA MK/Documents/Codex/2026-10-01/take/PicoRV32_Project/rtl/soc_top.v:23]
+WARNING: [Synth 8-7071] port 'mem_la_wstrb' of module 'picorv32' is unconnected for instance 'cpu' [C:/Users/SKANDA MK/Documents/Codex/2026-10-01/take/PicoRV32_Project/rtl/soc_top.v:23]
+WARNING: [Synth 8-7071] port 'pcpi_valid' of module 'picorv32' is unconnected for instance 'cpu' [C:/Users/SKANDA MK/Documents/Codex/2026-10-01/take/PicoRV32_Project/rtl/soc_top.v:23]
+WARNING: [Synth 8-7071] port 'pcpi_insn' of module 'picorv32' is unconnected for instance 'cpu' [C:/Users/SKANDA MK/Documents/Codex/2026-10-01/take/PicoRV32_Project/rtl/soc_top.v:23]
+WARNING: [Synth 8-7071] port 'pcpi_rs1' of module 'picorv32' is unconnected for instance 'cpu' [C:/Users/SKANDA MK/Documents/Codex/2026-10-01/take/PicoRV32_Project/rtl/soc_top.v:23]
+WARNING: [Synth 8-7071] port 'pcpi_rs2' of module 'picorv32' is unconnected for instance 'cpu' [C:/Users/SKANDA MK/Documents/Codex/2026-10-01/take/PicoRV32_Project/rtl/soc_top.v:23]
+WARNING: [Synth 8-7071] port 'eoi' of module 'picorv32' is unconnected for instance 'cpu' [C:/Users/SKANDA MK/Documents/Codex/2026-10-01/take/PicoRV32_Project/rtl/soc_top.v:23]
+WARNING: [Synth 8-7071] port 'trace_valid' of module 'picorv32' is unconnected for instance 'cpu' [C:/Users/SKANDA MK/Documents/Codex/2026-10-01/take/PicoRV32_Project/rtl/soc_top.v:23]
+WARNING: [Synth 8-7071] port 'trace_data' of module 'picorv32' is unconnected for instance 'cpu' [C:/Users/SKANDA MK/Documents/Codex/2026-10-01/take/PicoRV32_Project/rtl/soc_top.v:23]
+WARNING: [Synth 8-7023] instance 'cpu' of module 'picorv32' has 27 connections declared, but only 15 given [C:/Users/SKANDA MK/Documents/Codex/2026-10-01/take/PicoRV32_Project/rtl/soc_top.v:23]
+INFO: [Synth 8-6157] synthesizing module 'cache_security_monitor' [C:/Users/SKANDA MK/Documents/Codex/2026-10-01/take/PicoRV32_Project/rtl/cache_security_monitor.v:3]
+	Parameter MODE bound to: 0 - type: integer 
+	Parameter WINDOW bound to: 128 - type: integer 
+	Parameter MISS_LIMIT bound to: 64 - type: integer 
+	Parameter EVICT_LIMIT bound to: 16 - type: integer 
+	Parameter QUIET_WINDOWS bound to: 3 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'cache_security_monitor' (8#1) [C:/Users/SKANDA MK/Documents/Codex/2026-10-01/take/PicoRV32_Project/rtl/cache_security_monitor.v:3]
+INFO: [Synth 8-6157] synthesizing module 'backing_memory' [C:/Users/SKANDA MK/Documents/Codex/2026-10-01/take/PicoRV32_Project/rtl/backing_memory.v:2]
+	Parameter WORDS bound to: 32768 - type: integer 
+	Parameter LATENCY bound to: 10 - type: integer 
+	Parameter BOOT bound to: 1 - type: integer 
+	Parameter RESTORE_ON_RESET bound to: 1 - type: integer 
+	Parameter INIT_FILE bound to: C:/Users/SKANDA MK/Documents/Codex/2026-10-01/take/PicoRV32_Project/benchmarks/fpga_images/aes_like/firmware.mem - type: string 
+INFO: [Synth 8-3876] $readmem data file 'C:/Users/SKANDA MK/Documents/Codex/2026-10-01/take/PicoRV32_Project/benchmarks/fpga_images/aes_like/firmware.mem' is read successfully [C:/Users/SKANDA MK/Documents/Codex/2026-10-01/take/PicoRV32_Project/rtl/backing_memory.v:33]
+INFO: [Synth 8-3876] $readmem data file 'C:/Users/SKANDA MK/Documents/Codex/2026-10-01/take/PicoRV32_Project/benchmarks/fpga_images/aes_like/firmware.mem' is read successfully [C:/Users/SKANDA MK/Documents/Codex/2026-10-01/take/PicoRV32_Project/rtl/backing_memory.v:64]
+INFO: [Synth 8-6155] done synthesizing module 'backing_memory' (9#1) [C:/Users/SKANDA MK/Documents/Codex/2026-10-01/take/PicoRV32_Project/rtl/backing_memory.v:2]
+	1: Write port has constant address. 
+	2: Unable to determine number of words or word size in RAM. 
+	3: No valid read/write found for RAM. 
+RAM dissolved into registers
+	1: Write port has constant address. 
+	2: Unable to determine number of words or word size in RAM. 
+	3: No valid read/write found for RAM. 
+RAM dissolved into registers
+	1: Write port has constant address. 
+	2: Unable to determine number of words or word size in RAM. 
+	3: No valid read/write found for RAM. 
+RAM dissolved into registers
+	1: Write port has constant address. 
+	2: Unable to determine number of words or word size in RAM. 
+	3: No valid read/write found for RAM. 
+RAM dissolved into registers
+Reason is one or more of the following :
+	1: Invalid write to RAM. 
+	2: Unable to determine number of words or word size in RAM. 
+	3: No valid read/write found for RAM. 
+RAM "tags_reg" dissolved into registers
+Reason is one or more of the following :
+	1: Invalid write to RAM. 
+	2: Unable to determine number of words or word size in RAM. 
+	3: No valid read/write found for RAM. 
+RAM "rank_reg" dissolved into registers
+	1: RAM has multiple writes via different ports in same process. If RAM inferencing intended, write to one port per process. 
+	2: Unable to determine number of words or word size in RAM. 
+	3: No valid read/write found for RAM. 
+RAM dissolved into registers
+	1: Invalid write to RAM. 
+	2: Unable to determine number of words or word size in RAM. 
+	3: No valid read/write found for RAM. 
+RAM dissolved into registers
+Reason is one or more of the following :
+	1: Invalid write to RAM. 
+	2: Unable to determine number of words or word size in RAM. 
+	3: No valid read/write found for RAM. 
+RAM "present_reg" dissolved into registers
+Reason is one or more of the following :
+	1: Invalid write to RAM. 
+	2: Unable to determine number of words or word size in RAM. 
+	3: No valid read/write found for RAM. 
+RAM "dirty_reg" dissolved into registers
+INFO: [Synth 8-6155] done synthesizing module 'soc_top' (10#1) [C:/Users/SKANDA MK/Documents/Codex/2026-10-01/take/PicoRV32_Project/rtl/soc_top.v:2]
+INFO: [Synth 8-6157] synthesizing module 'uart_metrics' [C:/Users/SKANDA MK/Documents/Codex/2026-10-01/take/PicoRV32_Project/rtl/uart_metrics.v:2]
+	Parameter WORKLOAD_ID bound to: 1 - type: integer 
+	Parameter SECURITY_REPORT bound to: 2 - type: integer 
+	Parameter MODE_ID bound to: 0 - type: integer 
+INFO: [Synth 8-155] case statement is not full and has no default [C:/Users/SKANDA MK/Documents/Codex/2026-10-01/take/PicoRV32_Project/rtl/uart_metrics.v:22]
+INFO: [Synth 8-6157] synthesizing module 'uart_tx' [C:/Users/SKANDA MK/Documents/Codex/2026-10-01/take/PicoRV32_Project/rtl/uart_tx.v:2]
+	Parameter CLOCK_HZ bound to: 50000000 - type: integer 
+	Parameter BAUD bound to: 115200 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'uart_tx' (11#1) [C:/Users/SKANDA MK/Documents/Codex/2026-10-01/take/PicoRV32_Project/rtl/uart_tx.v:2]
+INFO: [Synth 8-6155] done synthesizing module 'uart_metrics' (12#1) [C:/Users/SKANDA MK/Documents/Codex/2026-10-01/take/PicoRV32_Project/rtl/uart_metrics.v:2]
+INFO: [Synth 8-6155] done synthesizing module 'nexys4ddr_uart_top' (13#1) [C:/Users/SKANDA MK/Documents/Codex/2026-10-01/take/PicoRV32_Project/rtl/nexys4ddr_uart_top.v:2]
+INFO: [Synth 8-6155] done synthesizing module 'nexys4ddr_aes_uart_top' (14#1) [C:/Users/SKANDA MK/Documents/Codex/2026-10-01/take/PicoRV32_Project/rtl/nexys4ddr_aes_uart_top.v:1]
+---------------------------------------------------------------------------------
+Finished Synthesize : Time (s): cpu = 00:00:10 ; elapsed = 00:00:12 . Memory (MB): peak = 1136.656 ; gain = 0.000
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:00:11 ; elapsed = 00:00:13 . Memory (MB): peak = 1136.656 ; gain = 0.000
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xc7a100tcsg324-1
+---------------------------------------------------------------------------------
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:11 ; elapsed = 00:00:13 . Memory (MB): peak = 1136.656 ; gain = 0.000
+---------------------------------------------------------------------------------
+INFO: [Device 21-403] Loading part xc7a100tcsg324-1
+WARNING: [Synth 8-6841] Block RAM (memory_reg) originally specified as a Byte Wide Write Enable RAM cannot take advantage of ByteWide feature and is implemented with single write enable per RAM due to following reason.
+(address width (15) is more than optimal threshold of 12. Implementing using BWWE will require more logic and timing would be suboptimal. Please use attribute ram_decomp = power if BWWE is desired.)
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:27 ; elapsed = 00:00:26 . Memory (MB): peak = 1136.656 ; gain = 0.000
+---------------------------------------------------------------------------------
+No constraint files found.
+---------------------------------------------------------------------------------
+Start RTL Component Statistics 
+---------------------------------------------------------------------------------
+Detailed RTL Component Info : 
++---Adders : 
+	   3 Input   64 Bit       Adders := 5     
+	   2 Input   32 Bit       Adders := 7     
+	   3 Input   32 Bit       Adders := 1     
+	   2 Input   15 Bit       Adders := 1     
+	   2 Input    9 Bit       Adders := 2     
+	   2 Input    8 Bit       Adders := 5     
+	   2 Input    7 Bit       Adders := 159   
+	   2 Input    5 Bit       Adders := 2     
+	   2 Input    4 Bit       Adders := 1     
+	   2 Input    2 Bit       Adders := 5     
++---XORs : 
+	   2 Input     32 Bit         XORs := 1     
+	   2 Input      8 Bit         XORs := 1     
+	   4 Input      1 Bit         XORs := 1     
++---Registers : 
+	               64 Bit    Registers := 16    
+	               36 Bit    Registers := 1     
+	               32 Bit    Registers := 92    
+	               31 Bit    Registers := 1     
+	               16 Bit    Registers := 1     
+	               15 Bit    Registers := 1     
+	               10 Bit    Registers := 1     
+	                8 Bit    Registers := 9     
+	                7 Bit    Registers := 1     
+	                5 Bit    Registers := 6     
+	                4 Bit    Registers := 10    
+	                3 Bit    Registers := 1     
+	                2 Bit    Registers := 73    
+	                1 Bit    Registers := 223   
++---RAMs : 
+	            1024K Bit	(32768 X 32 bit)          RAMs := 1     
+	               8K Bit	(256 X 32 bit)          RAMs := 1     
+	             1024 Bit	(32 X 32 bit)          RAMs := 1     
++---ROMs : 
+	                    ROMs := 1     
++---Muxes : 
+	   2 Input  128 Bit        Muxes := 3     
+	   8 Input  128 Bit        Muxes := 1     
+	   2 Input   64 Bit        Muxes := 16    
+	   2 Input   32 Bit        Muxes := 107   
+	  10 Input   32 Bit        Muxes := 1     
+	   6 Input   32 Bit        Muxes := 2     
+	   5 Input   32 Bit        Muxes := 1     
+	   4 Input   32 Bit        Muxes := 5     
+	   9 Input   32 Bit        Muxes := 2     
+	   3 Input   32 Bit        Muxes := 3     
+	   2 Input   16 Bit        Muxes := 1     
+	   2 Input   15 Bit        Muxes := 1     
+	   2 Input   10 Bit        Muxes := 2     
+	   5 Input    9 Bit        Muxes := 1     
+	   2 Input    8 Bit        Muxes := 9     
+	  10 Input    8 Bit        Muxes := 1     
+	   4 Input    8 Bit        Muxes := 2     
+	   7 Input    8 Bit        Muxes := 1     
+	   9 Input    8 Bit        Muxes := 1     
+	   3 Input    8 Bit        Muxes := 1     
+	   8 Input    7 Bit        Muxes := 1     
+	   2 Input    7 Bit        Muxes := 158   
+	   2 Input    6 Bit        Muxes := 5     
+	   4 Input    6 Bit        Muxes := 1     
+	   8 Input    6 Bit        Muxes := 2     
+	   2 Input    5 Bit        Muxes := 2     
+	   9 Input    5 Bit        Muxes := 2     
+	   2 Input    4 Bit        Muxes := 6     
+	   8 Input    4 Bit        Muxes := 1     
+	   3 Input    4 Bit        Muxes := 2     
+	   5 Input    4 Bit        Muxes := 1     
+	   4 Input    4 Bit        Muxes := 2     
+	   2 Input    3 Bit        Muxes := 7     
+	   8 Input    2 Bit        Muxes := 4     
+	   2 Input    2 Bit        Muxes := 392   
+	   6 Input    2 Bit        Muxes := 1     
+	   9 Input    2 Bit        Muxes := 1     
+	   2 Input    1 Bit        Muxes := 184   
+	   8 Input    1 Bit        Muxes := 25    
+	  10 Input    1 Bit        Muxes := 1     
+	   9 Input    1 Bit        Muxes := 27    
+	   4 Input    1 Bit        Muxes := 5     
+	   3 Input    1 Bit        Muxes := 5     
+	   7 Input    1 Bit        Muxes := 3     
+---------------------------------------------------------------------------------
+Finished RTL Component Statistics 
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Part Resource Summary
+---------------------------------------------------------------------------------
+Part Resources:
+DSPs: 240 (col length:80)
+BRAMs: 270 (col length: RAMB18 80 RAMB36 40)
+---------------------------------------------------------------------------------
+Finished Part Resource Summary
+---------------------------------------------------------------------------------
+No constraint files found.
+---------------------------------------------------------------------------------
+Start Cross Boundary and Area Optimization
+---------------------------------------------------------------------------------
+WARNING: [Synth 8-6841] Block RAM (memory_reg) originally specified as a Byte Wide Write Enable RAM cannot take advantage of ByteWide feature and is implemented with single write enable per RAM due to following reason.
+(address width (15) is more than optimal threshold of 12. Implementing using BWWE will require more logic and timing would be suboptimal. Please use attribute ram_decomp = power if BWWE is desired.)
+---------------------------------------------------------------------------------
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:01:45 ; elapsed = 00:01:46 . Memory (MB): peak = 1253.023 ; gain = 116.367
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+
+Block RAM: Preliminary Mapping Report (see note below)
++------------+------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+
+|Module Name | RTL Object | PORT A (Depth x Width) | W | R | PORT B (Depth x Width) | W | R | Ports driving FF | RAMB18 | RAMB36 | 
++------------+------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+
+|ram         | memory_reg | 32 K x 32(READ_FIRST)  | W |   | 32 K x 32(WRITE_FIRST) |   | R | Port A and B     | 0      | 32     | 
++------------+------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+
+
+Note: The table above is a preliminary report that shows the Block RAMs at the current stage of the synthesis flow. Some Block RAMs may be reimplemented as non Block RAM primitives later in the synthesis flow. Multiple instantiated Block RAMs are reported only once. 
+
+Distributed RAM: Preliminary Mapping Report (see note below)
++-----------------------+-------------+-----------+----------------------+--------------+
+|Module Name            | RTL Object  | Inference | Size (Depth x Width) | Primitives   | 
++-----------------------+-------------+-----------+----------------------+--------------+
+|nexys4ddr_aes_uart_top | data_reg    | Implied   | 256 x 32             | RAM64M x 88  | 
+|cpu                    | cpuregs_reg | Implied   | 32 x 32              | RAM32M x 12  | 
++-----------------------+-------------+-----------+----------------------+--------------+
+
+Note: The table above is a preliminary report that shows the Distributed RAMs at the current stage of the synthesis flow. Some Distributed RAMs may be reimplemented as non Distributed RAM primitives later in the synthesis flow. Multiple instantiated RAMs are reported only once.
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+No constraint files found.
+---------------------------------------------------------------------------------
+Start Timing Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Timing Optimization : Time (s): cpu = 00:01:46 ; elapsed = 00:01:47 . Memory (MB): peak = 1253.023 ; gain = 116.367
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+
+Block RAM: Final Mapping Report
++------------+------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+
+|Module Name | RTL Object | PORT A (Depth x Width) | W | R | PORT B (Depth x Width) | W | R | Ports driving FF | RAMB18 | RAMB36 | 
++------------+------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+
+|ram         | memory_reg | 32 K x 32(READ_FIRST)  | W |   | 32 K x 32(WRITE_FIRST) |   | R | Port A and B     | 0      | 32     | 
++------------+------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+
+
+
+Distributed RAM: Final Mapping Report
++-----------------------+-------------+-----------+----------------------+--------------+
+|Module Name            | RTL Object  | Inference | Size (Depth x Width) | Primitives   | 
++-----------------------+-------------+-----------+----------------------+--------------+
+|nexys4ddr_aes_uart_top | data_reg    | Implied   | 256 x 32             | RAM64M x 88  | 
+|cpu                    | cpuregs_reg | Implied   | 32 x 32              | RAM32M x 12  | 
++-----------------------+-------------+-----------+----------------------+--------------+
+
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Technology Mapping
+---------------------------------------------------------------------------------
+INFO: [Synth 8-7052] The timing for the instance board_system/system/ram/memory_reg_0_0_0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance board_system/system/ram/memory_reg_0_0_1 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance board_system/system/ram/memory_reg_0_0_2 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance board_system/system/ram/memory_reg_0_0_3 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance board_system/system/ram/memory_reg_0_0_4 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance board_system/system/ram/memory_reg_0_0_5 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance board_system/system/ram/memory_reg_0_0_6 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance board_system/system/ram/memory_reg_0_0_7 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance board_system/system/ram/memory_reg_1_0_0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance board_system/system/ram/memory_reg_1_0_1 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance board_system/system/ram/memory_reg_1_0_2 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance board_system/system/ram/memory_reg_1_0_3 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance board_system/system/ram/memory_reg_1_0_4 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance board_system/system/ram/memory_reg_1_0_5 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance board_system/system/ram/memory_reg_1_0_6 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance board_system/system/ram/memory_reg_1_0_7 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance board_system/system/ram/memory_reg_2_0_0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance board_system/system/ram/memory_reg_2_0_1 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance board_system/system/ram/memory_reg_2_0_2 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance board_system/system/ram/memory_reg_2_0_3 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance board_system/system/ram/memory_reg_2_0_4 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance board_system/system/ram/memory_reg_2_0_5 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance board_system/system/ram/memory_reg_2_0_6 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance board_system/system/ram/memory_reg_2_0_7 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance board_system/system/ram/memory_reg_3_0_0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance board_system/system/ram/memory_reg_3_0_1 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance board_system/system/ram/memory_reg_3_0_2 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance board_system/system/ram/memory_reg_3_0_3 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance board_system/system/ram/memory_reg_3_0_4 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance board_system/system/ram/memory_reg_3_0_5 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance board_system/system/ram/memory_reg_3_0_6 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance board_system/system/ram/memory_reg_3_0_7 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+---------------------------------------------------------------------------------
+Finished Technology Mapping : Time (s): cpu = 00:01:56 ; elapsed = 00:01:57 . Memory (MB): peak = 1253.023 ; gain = 116.367
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished IO Insertion : Time (s): cpu = 00:02:08 ; elapsed = 00:02:09 . Memory (MB): peak = 1253.023 ; gain = 116.367
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Instances
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Instances : Time (s): cpu = 00:02:08 ; elapsed = 00:02:09 . Memory (MB): peak = 1253.023 ; gain = 116.367
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Rebuilding User Hierarchy
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:02:09 ; elapsed = 00:02:10 . Memory (MB): peak = 1253.023 ; gain = 116.367
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Ports
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Ports : Time (s): cpu = 00:02:09 ; elapsed = 00:02:10 . Memory (MB): peak = 1253.023 ; gain = 116.367
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:02:09 ; elapsed = 00:02:10 . Memory (MB): peak = 1253.023 ; gain = 116.367
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Nets
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Nets : Time (s): cpu = 00:02:09 ; elapsed = 00:02:10 . Memory (MB): peak = 1253.023 ; gain = 116.367
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Writing Synthesis Report
+---------------------------------------------------------------------------------
+
+Report BlackBoxes: 
++-+--------------+----------+
+| |BlackBox name |Instances |
++-+--------------+----------+
++-+--------------+----------+
+
+Report Cell Usage: 
++------+-----------+------+
+|      |Cell       |Count |
++------+-----------+------+
+|1     |BUFG       |     2|
+|2     |CARRY4     |   342|
+|3     |LUT1       |    58|
+|4     |LUT2       |   718|
+|5     |LUT3       |  1941|
+|6     |LUT4       |   554|
+|7     |LUT5       |   802|
+|8     |LUT6       |  2276|
+|9     |MMCME2_ADV |     1|
+|10    |MUXF7      |   355|
+|11    |MUXF8      |   147|
+|12    |RAM32M     |    10|
+|13    |RAM32X1D   |     4|
+|14    |RAM64M     |    88|
+|15    |RAMB36E1   |    63|
+|16    |FDCE       |     2|
+|17    |FDRE       |  4431|
+|18    |FDSE       |    22|
+|19    |IBUF       |     2|
+|20    |OBUF       |     9|
++------+-----------+------+
+
+Report Instance Areas: 
++------+----------------------+-----------------------+------+
+|      |Instance              |Module                 |Cells |
++------+----------------------+-----------------------+------+
+|1     |top                   |                       | 11827|
+|2     |  board_system        |nexys4ddr_uart_top     | 11817|
+|3     |    clock_generator   |clk_50m                |     6|
+|4     |      inst            |clk_50m_clk_wiz        |     6|
+|5     |    repeat_controller |benchmark_repeat       |   306|
+|6     |    reporter          |uart_metrics           |  1723|
+|7     |      transmitter     |uart_tx                |  1068|
+|8     |    system            |soc_top                |  9778|
+|9     |      cpu             |picorv32               |  1733|
+|10    |      monitor         |cache_security_monitor |    95|
+|11    |      ram             |backing_memory         |   716|
++------+----------------------+-----------------------+------+
+---------------------------------------------------------------------------------
+Finished Writing Synthesis Report : Time (s): cpu = 00:02:09 ; elapsed = 00:02:10 . Memory (MB): peak = 1253.023 ; gain = 116.367
+---------------------------------------------------------------------------------
+Synthesis finished with 0 errors, 0 critical warnings and 23 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:02:09 ; elapsed = 00:02:10 . Memory (MB): peak = 1253.023 ; gain = 116.367
+Synthesis Optimization Complete : Time (s): cpu = 00:02:09 ; elapsed = 00:02:10 . Memory (MB): peak = 1253.023 ; gain = 116.367
+INFO: [Project 1-571] Translating synthesized netlist
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.136 . Memory (MB): peak = 1253.023 ; gain = 0.000
+INFO: [Netlist 29-17] Analyzing 1010 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 1 CPU seconds
+INFO: [Project 1-570] Preparing netlist for logic optimization
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.003 . Memory (MB): peak = 1253.023 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 102 instances were transformed.
+  RAM32M => RAM32M (RAMD32(x6), RAMS32(x2)): 10 instances
+  RAM32X1D => RAM32X1D (RAMD32(x2)): 4 instances
+  RAM64M => RAM64M (RAMD64E(x4)): 88 instances
+
+Synth Design complete, checksum: 8738fa19
+INFO: [Common 17-83] Releasing license: Synthesis
+77 Infos, 23 Warnings, 0 Critical Warnings and 0 Errors encountered.
+synth_design completed successfully
+synth_design: Time (s): cpu = 00:02:14 ; elapsed = 00:02:16 . Memory (MB): peak = 1253.023 ; gain = 116.367
+# report_utilization -file [file join $out aes_m0_synth_utilization.rpt]
+# write_checkpoint -force [file join $out aes_m0_synth.dcp]
+INFO: [Common 17-1381] The checkpoint 'C:/Users/SKANDA MK/Documents/Codex/2026-10-01/take/outputs/experiments_20261109/bram_verification/aes_m0_synth.dcp' has been generated.
+# read_xdc [list [file join $project constraints nexys4ddr.xdc]]
+Parsing XDC File [C:/Users/SKANDA MK/Documents/Codex/2026-10-01/take/PicoRV32_Project/constraints/nexys4ddr.xdc]
+Finished Parsing XDC File [C:/Users/SKANDA MK/Documents/Codex/2026-10-01/take/PicoRV32_Project/constraints/nexys4ddr.xdc]
+# read_xdc [list [file join $project constraints uart.xdc]]
+Parsing XDC File [C:/Users/SKANDA MK/Documents/Codex/2026-10-01/take/PicoRV32_Project/constraints/uart.xdc]
+Finished Parsing XDC File [C:/Users/SKANDA MK/Documents/Codex/2026-10-01/take/PicoRV32_Project/constraints/uart.xdc]
+# opt_design
+Command: opt_design
+Attempting to get a license for feature 'Implementation' and/or device 'xc7a100t'
+INFO: [Common 17-349] Got license for feature 'Implementation' and/or device 'xc7a100t'
+Running DRC as a precondition to command opt_design
+
+Starting DRC Task
+INFO: [DRC 23-27] Running DRC with 2 threads
+INFO: [Project 1-461] DRC finished with 0 Errors
+INFO: [Project 1-462] Please refer to the DRC report (report_drc) for more information.
+
+Time (s): cpu = 00:00:02 ; elapsed = 00:00:02 . Memory (MB): peak = 1253.023 ; gain = 0.000
+
+Starting Cache Timing Information Task
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+INFO: [Timing 38-2] Deriving generated clocks
+Ending Cache Timing Information Task | Checksum: 15ffac7f0
+
+Time (s): cpu = 00:00:11 ; elapsed = 00:00:11 . Memory (MB): peak = 1517.535 ; gain = 264.512
+
+Starting Logic Optimization Task
+
+Phase 1 Retarget
+INFO: [Opt 31-138] Pushed 1 inverter(s) to 1 load pin(s).
+INFO: [Opt 31-49] Retargeted 0 cell(s).
+Phase 1 Retarget | Checksum: 12f532506
+
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.841 . Memory (MB): peak = 1723.582 ; gain = 0.000
+INFO: [Opt 31-389] Phase Retarget created 0 cells and removed 4 cells
+INFO: [Opt 31-1021] In phase Retarget, 1 netlist objects are constrained preventing optimization. Please run opt_design with -debug_log to get more detail. 
+
+Phase 2 Constant propagation
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Phase 2 Constant propagation | Checksum: 21cda68de
+
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.934 . Memory (MB): peak = 1723.582 ; gain = 0.000
+INFO: [Opt 31-389] Phase Constant propagation created 0 cells and removed 0 cells
+
+Phase 3 Sweep
+Phase 3 Sweep | Checksum: 180bc7b8b
+
+Time (s): cpu = 00:00:02 ; elapsed = 00:00:01 . Memory (MB): peak = 1723.582 ; gain = 0.000
+INFO: [Opt 31-389] Phase Sweep created 1 cells and removed 4 cells
+INFO: [Opt 31-1021] In phase Sweep, 4 netlist objects are constrained preventing optimization. Please run opt_design with -debug_log to get more detail. 
+
+Phase 4 BUFG optimization
+Phase 4 BUFG optimization | Checksum: 180bc7b8b
+
+Time (s): cpu = 00:00:02 ; elapsed = 00:00:01 . Memory (MB): peak = 1723.582 ; gain = 0.000
+INFO: [Opt 31-662] Phase BUFG optimization created 0 cells of which 0 are BUFGs and removed 0 cells.
+
+Phase 5 Shift Register Optimization
+INFO: [Opt 31-1064] SRL Remap converted 0 SRLs to 0 registers and converted 0 registers of register chains to 0 SRLs
+Phase 5 Shift Register Optimization | Checksum: 180bc7b8b
+
+Time (s): cpu = 00:00:02 ; elapsed = 00:00:01 . Memory (MB): peak = 1723.582 ; gain = 0.000
+INFO: [Opt 31-389] Phase Shift Register Optimization created 0 cells and removed 0 cells
+
+Phase 6 Post Processing Netlist
+Phase 6 Post Processing Netlist | Checksum: 202e8c315
+
+Time (s): cpu = 00:00:02 ; elapsed = 00:00:01 . Memory (MB): peak = 1723.582 ; gain = 0.000
+INFO: [Opt 31-389] Phase Post Processing Netlist created 0 cells and removed 0 cells
+Opt_design Change Summary
+=========================
+
+
+-------------------------------------------------------------------------------------------------------------------------
+|  Phase                        |  #Cells created  |  #Cells Removed  |  #Constrained objects preventing optimizations  |
+-------------------------------------------------------------------------------------------------------------------------
+|  Retarget                     |               0  |               4  |                                              1  |
+|  Constant propagation         |               0  |               0  |                                              0  |
+|  Sweep                        |               1  |               4  |                                              4  |
+|  BUFG optimization            |               0  |               0  |                                              0  |
+|  Shift Register Optimization  |               0  |               0  |                                              0  |
+|  Post Processing Netlist      |               0  |               0  |                                              0  |
+-------------------------------------------------------------------------------------------------------------------------
+
+
+
+Starting Connectivity Check Task
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.022 . Memory (MB): peak = 1723.582 ; gain = 0.000
+Ending Logic Optimization Task | Checksum: 12bc8372c
+
+Time (s): cpu = 00:00:02 ; elapsed = 00:00:02 . Memory (MB): peak = 1723.582 ; gain = 0.000
+
+Starting Power Optimization Task
+INFO: [Pwropt 34-132] Skipping clock gating for clocks with a period < 2.00 ns.
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+Running Vector-less Activity Propagation...
+
+Finished Running Vector-less Activity Propagation
+INFO: [Pwropt 34-9] Applying IDT optimizations ...
+INFO: [Pwropt 34-10] Applying ODC optimizations ...
+
+
+Starting PowerOpt Patch Enables Task
+INFO: [Pwropt 34-162] WRITE_MODE attribute of 0 BRAM(s) out of a total of 63 has been updated to save power. Run report_power_opt to get a complete listing of the BRAMs updated.
+INFO: [Pwropt 34-201] Structural ODC has moved 0 WE to EN ports
+Number of BRAM Ports augmented: 31 newly gated: 0 Total Ports: 126
+Ending PowerOpt Patch Enables Task | Checksum: 110024ea3
+
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.395 . Memory (MB): peak = 1832.750 ; gain = 0.000
+Ending Power Optimization Task | Checksum: 110024ea3
+
+Time (s): cpu = 00:00:12 ; elapsed = 00:00:08 . Memory (MB): peak = 1832.750 ; gain = 109.168
+
+Starting Final Cleanup Task
+Ending Final Cleanup Task | Checksum: 110024ea3
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1832.750 ; gain = 0.000
+
+Starting Netlist Obfuscation Task
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.046 . Memory (MB): peak = 1832.750 ; gain = 0.000
+Ending Netlist Obfuscation Task | Checksum: ba377330
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.046 . Memory (MB): peak = 1832.750 ; gain = 0.000
+INFO: [Common 17-83] Releasing license: Implementation
+25 Infos, 0 Warnings, 0 Critical Warnings and 0 Errors encountered.
+opt_design completed successfully
+opt_design: Time (s): cpu = 00:00:30 ; elapsed = 00:00:25 . Memory (MB): peak = 1832.750 ; gain = 579.727
+# report_utilization -file [file join $out aes_m0_utilization.rpt]
+# report_drc -file [file join $out aes_m0_drc.rpt]
+Command: report_drc -file {C:/Users/SKANDA MK/Documents/Codex/2026-10-01/take/outputs/experiments_20261109/bram_verification/aes_m0_drc.rpt}
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1704] No user IP repositories specified
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository 'C:/Xilinx/Vivado/2021.1/data/ip'.
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+INFO: [DRC 23-27] Running DRC with 2 threads
+INFO: [Vivado_Tcl 2-168] The results of DRC are in file C:/Users/SKANDA MK/Documents/Codex/2026-10-01/take/outputs/experiments_20261109/bram_verification/aes_m0_drc.rpt.
+report_drc completed successfully
+# write_checkpoint -force [file join $out aes_m0_opt.dcp]
+INFO: [Timing 38-480] Writing timing data to binary archive.
+Writing placer database...
+Writing XDEF routing.
+Writing XDEF routing logical nets.
+Writing XDEF routing special nets.
+Write XDEF Complete: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.084 . Memory (MB): peak = 1832.750 ; gain = 0.000
+INFO: [Common 17-1381] The checkpoint 'C:/Users/SKANDA MK/Documents/Codex/2026-10-01/take/outputs/experiments_20261109/bram_verification/aes_m0_opt.dcp' has been generated.
+# puts {CHECKPOINT: full-design synthesis/optimization finished.}
+CHECKPOINT: full-design synthesis/optimization finished.
+INFO: [Common 17-206] Exiting Vivado at Mon Nov  9 07:27:17 2026...
