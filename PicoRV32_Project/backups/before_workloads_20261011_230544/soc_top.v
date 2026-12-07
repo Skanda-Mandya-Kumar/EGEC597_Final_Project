@@ -1,0 +1,154 @@
+`timescale 1ns/1ps
+module soc_top #(
+ parameter integer SETS=16, WAYS=4, LINE_BYTES=16, POLICY=0, MEMORY_LATENCY=10
+)(input wire clk,resetn,output wire trap,output reg [31:0] result,output reg done);
+ wire v,ins,cr,rv,rr;
+ wire [31:0] a,wd,rd,ra,rwd,rrd;
+ wire [3:0] ws,rws;
+ wire cacheable=a<16384;
+ reg io_ready;
+ reg [63:0] accesses,hits,misses,writebacks,stall_cycles,instruction_accesses,data_accesses;
+ picorv32 #(.PROGADDR_RESET(0)) cpu(
+  .clk(clk),.resetn(resetn),.trap(trap),.mem_valid(v),.mem_instr(ins),
+  .mem_addr(a),.mem_wdata(wd),.mem_wstrb(ws),
+  .mem_ready(cacheable ? cr : io_ready),.mem_rdata(cacheable ? rd : result),
+  .pcpi_wr(1'b0),.pcpi_rd(32'b0),.pcpi_wait(1'b0),.pcpi_ready(1'b0),.irq(32'b0));
+
+ // Cache controller is implemented directly inside this SoC module.
+ // No separate cache instance or project is needed.
+ wire valid = v && cacheable;
+ wire instr = ins;
+ wire [31:0] addr = a, wdata = wd;
+ wire [3:0] wstrb = ws;
+ wire ready, ram_valid;
+ wire [31:0] ram_addr, ram_wdata;
+ wire [3:0] ram_wstrb;
+ wire ram_ready = rr;
+ wire [31:0] ram_rdata = rrd;
+ reg [31:0] rdata;
+ assign cr = ready;
+ assign rd = rdata;
+ assign rv = ram_valid;
+ assign ra = ram_addr;
+ assign rwd = ram_wdata;
+ assign rws = ram_wstrb;
+ localparam WORDS=LINE_BYTES/4;
+ localparam IDLE=0, LOOKUP=1, EVICT=2, REFILL=3, APPLY=4, RESPONSE=5;
+ reg [2:0] state;
+ reg [31:0] data [0:SETS*WAYS*WORDS-1];
+ reg [31:0] tags [0:SETS*WAYS-1];
+ reg present [0:SETS*WAYS-1], dirty [0:SETS*WAYS-1];
+ // LRU ranks: zero is most recent; highest rank is victim.
+ integer rank [0:SETS*WAYS-1];
+ integer fifo [0:SETS-1];
+ integer req_set, req_word, selected, transfer;
+ reg [31:0] req_tag, req_data;
+ reg [3:0] req_strb;
+ reg [15:0] rng;
+ integer s,w,b,hit_way,victim,old_rank;
+ assign ready = resetn && state==RESPONSE;
+ assign ram_valid = resetn && (state==EVICT || state==REFILL);
+ assign ram_addr = state==EVICT ?
+   ((tags[(req_set)*WAYS+(selected)]*SETS+req_set)*LINE_BYTES+transfer*4) :
+   ((req_tag*SETS+req_set)*LINE_BYTES+transfer*4);
+ assign ram_wdata = data[((req_set)*WAYS+(selected))*WORDS+(transfer)];
+ assign ram_wstrb = state==EVICT ? 4'b1111 : 4'b0000;
+ // synthesis translate_off
+ initial begin
+  if (SETS<1 || (SETS & (SETS-1))!=0 || WAYS<1 ||
+      LINE_BYTES<4 || (LINE_BYTES & (LINE_BYTES-1))!=0 || POLICY<0 || POLICY>2)
+    begin $display("FAIL: invalid parameter"); $display("Invalid cache parameters: sets/line bytes must be powers of two"); $finish; end
+ end
+ // synthesis translate_on
+ always @(posedge clk) begin
+  if (!resetn) begin
+   state<=IDLE; rdata<=0; rng<=16'hace1;
+   req_set<=0; req_word<=0; selected<=0; transfer<=0;
+   req_tag<=0; req_data<=0; req_strb<=0;
+   accesses<=0; hits<=0; misses<=0; writebacks<=0; stall_cycles<=0;
+   instruction_accesses<=0; data_accesses<=0;
+   for(s=0;s<SETS;s=s+1) begin
+    fifo[s]<=0;
+    for(w=0;w<WAYS;w=w+1) begin
+     present[(s)*WAYS+(w)]<=0; dirty[(s)*WAYS+(w)]<=0; tags[(s)*WAYS+(w)]<=0; rank[(s)*WAYS+(w)]<=w;
+    end
+   end
+  end else begin
+   rng<={rng[14:0],rng[15]^rng[13]^rng[12]^rng[10]};
+   if(valid && !ready) stall_cycles<=stall_cycles+1;
+   case(state)
+    IDLE: if(valid) begin
+     req_set<=(addr/LINE_BYTES)%SETS;
+     req_word<=(addr/4)%WORDS;
+     req_tag<=addr/(LINE_BYTES*SETS);
+     req_data<=wdata; req_strb<=wstrb;
+     accesses<=accesses+1;
+     if(instr) instruction_accesses<=instruction_accesses+1;
+     else data_accesses<=data_accesses+1;
+     state<=LOOKUP;
+    end
+    LOOKUP: begin
+     hit_way=-1; victim=0;
+     for(w=0;w<WAYS;w=w+1)
+      if(present[(req_set)*WAYS+(w)] && tags[(req_set)*WAYS+(w)]==req_tag) hit_way=w;
+     if(hit_way>=0) begin
+      hits<=hits+1; selected<=hit_way; state<=APPLY;
+     end else begin
+      misses<=misses+1;
+      if(POLICY==0) begin
+       for(w=0;w<WAYS;w=w+1)
+        if(rank[(req_set)*WAYS+(w)]>rank[(req_set)*WAYS+(victim)]) victim=w;
+      end else if(POLICY==1) victim=fifo[req_set];
+      else victim=rng%WAYS;
+      // Always use an invalid entry before replacing a valid one.
+      for(w=WAYS-1;w>=0;w=w-1)
+       if(!present[(req_set)*WAYS+(w)]) victim=w;
+      selected<=victim; transfer<=0;
+      if(present[(req_set)*WAYS+(victim)] && dirty[(req_set)*WAYS+(victim)]) begin
+       writebacks<=writebacks+1; state<=EVICT;
+      end else state<=REFILL;
+     end
+    end
+    EVICT: if(ram_ready) begin
+     if(transfer==WORDS-1) begin transfer<=0; state<=REFILL; end
+     else transfer<=transfer+1;
+    end
+    REFILL: if(ram_ready) begin
+     data[((req_set)*WAYS+(selected))*WORDS+(transfer)]<=ram_rdata;
+     if(transfer==WORDS-1) begin
+      tags[(req_set)*WAYS+(selected)]<=req_tag; present[(req_set)*WAYS+(selected)]<=1;
+      dirty[(req_set)*WAYS+(selected)]<=0; transfer<=0;
+      fifo[req_set]<=(selected+1)%WAYS; state<=APPLY;
+     end else transfer<=transfer+1;
+    end
+    APPLY: begin
+     rdata<=data[((req_set)*WAYS+(selected))*WORDS+(req_word)];
+     for(b=0;b<4;b=b+1)
+      if(req_strb[b]) data[((req_set)*WAYS+(selected))*WORDS+(req_word)][b*8+:8]<=req_data[b*8+:8];
+     if(|req_strb) dirty[(req_set)*WAYS+(selected)]<=1;
+     old_rank=rank[(req_set)*WAYS+(selected)];
+     for(w=0;w<WAYS;w=w+1)
+      if(rank[(req_set)*WAYS+(w)]<old_rank) rank[(req_set)*WAYS+(w)]<=rank[(req_set)*WAYS+(w)]+1;
+     rank[(req_set)*WAYS+(selected)]<=0;
+     state<=RESPONSE;
+    end
+    RESPONSE: state<=IDLE;
+    default: state<=IDLE;
+   endcase
+  end
+ end
+
+ backing_memory #(.BOOT(1),.LATENCY(MEMORY_LATENCY)) ram(
+  .clk(clk),.resetn(resetn),.valid(rv),.addr(ra),.wdata(rwd),.wstrb(rws),.ready(rr),.rdata(rrd));
+ // Peripheral writes bypass cache; never allocate an MMIO line.
+ always @(posedge clk) begin
+  if(!resetn) begin io_ready<=0; result<=0; done<=0; end
+  else begin
+   io_ready<=0;
+   if(v && !cacheable && !io_ready && a==32'h10000000) begin
+    io_ready<=1;
+    if(ws==4'b1111) begin result<=wd; done<=1; end
+   end
+  end
+ end
+endmodule
