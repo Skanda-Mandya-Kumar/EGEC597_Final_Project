@@ -1,0 +1,5 @@
+cycle,instruction_request,address_hex,write_strobes_hex,write_data_hex,read_data_hex,response_cycles
+46,1,00000000,0,xxxxxxxx,00500093,44
+52,1,00000004,0,xxxxxxxx,00700113,4
+58,1,00000008,0,xxxxxxxx,002081b3,4
+64,1,0000000c,0,xxxxxxxx,10302023,4
