@@ -1,0 +1,2 @@
+PASS three distinct PicoRV32 executions with memory restoration and run IDs
+C:\Users\SKANDA MK\Documents\Codex\2026-10-01\take\PicoRV32_Project\sim\tb_repeat_cpu.v:14: $finish called at 10435000 (1ps)

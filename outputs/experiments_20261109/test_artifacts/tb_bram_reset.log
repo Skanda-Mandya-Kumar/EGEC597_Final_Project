@@ -1,0 +1,2 @@
+PASS synchronous fabric reset assertion and four-stage release
+C:\Users\SKANDA MK\Documents\Codex\2026-10-01\take\PicoRV32_Project\sim\tb_bram_reset.v:20: $finish called at 86000 (1ps)
