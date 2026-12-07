@@ -118,6 +118,8 @@ Open the generated `.xpr` below `build/<workload>_m<mode>_p<policy>/`. In the GU
 
 Older workload wrappers and experiment scripts retain original Windows paths as historical records. Use the root `scripts/create_vivado_project.tcl` for a new checkout. Do not copy a second `soc_top` definition into Design Sources.
 
+`PicoRV32_Project/backups/` and the archived `outputs/*/rtl/` folders contain historical source snapshots. Add only the intended current RTL files to Vivado, rather than importing the whole repository recursively.
+
 ## Build and program the FPGA
 
 1. Open the generated project and verify `project_top` is the design top.
@@ -144,10 +146,13 @@ Measurement marker writes to `0x10000008` start (`1`) and stop (`2`) performance
 Prebuilt images and compiler manifests are under `PicoRV32_Project/benchmarks/fpga_images/`. To rebuild:
 
 ```bat
-.venv\Scripts\python.exe PicoRV32_Project\benchmarks\build.py all --profile fpga --iterations 1
+.venv\Scripts\python.exe scripts\rebuild_firmware.py --show
+.venv\Scripts\python.exe scripts\rebuild_firmware.py
 ```
 
 Keep each image with its manifest. Upstream revisions, flags, memory size and correctness checks determine what a result means.
+
+The rebuild helper uses each supplied manifest, including the Embench CRC32 local scale override of 1. It also regenerates the object files needed when linking the instrumented December workloads. Benchmark vendor revisions are pinned independently of this repository's own commit history.
 
 ## Security modes
 
@@ -256,6 +261,7 @@ The historical scenario/profiling runners use the portable Icarus backend at `wo
 To reproduce the December experiments after setting up that backend and RISC-V GCC:
 
 ```bat
+.venv\Scripts\python.exe scripts\rebuild_firmware.py
 .venv\Scripts\python.exe outputs\adaptive_benchmarks_20261206\run.py
 .venv\Scripts\python.exe outputs\adaptive_benchmarks_20261206\prepare_display.py
 .venv\Scripts\python.exe outputs\adaptive_benchmarks_20261206\export_csv.py
@@ -270,3 +276,5 @@ The new project generator provides a portable creation path. A fresh synthesis, 
 PicoRV32, CoreMark and Embench remain attributed to their upstream authors. Their copyright and license files are retained. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). No new license grant is implied for code whose owner has not selected one.
 
 This repository imports an existing final-project workspace through focused present-day commits. Commit messages describe the actual files introduced. They do not reconstruct or backdate the original development history. Generated toolchains and caches are excluded so reviewers can follow the project itself.
+
+The report-era December runner is retained as `run_recorded.py` beside the current runner so the recorded source hash remains auditable. The current `run.py` adds installed-compiler lookup for a fresh checkout.

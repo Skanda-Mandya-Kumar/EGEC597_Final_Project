@@ -23,6 +23,18 @@ def aes_expected(blocks):
 def run(args):
     print(' '.join(map(str,args)),flush=True)
     subprocess.run(list(map(str,args)),check=True)
+
+def upstream_revisions():
+    """Do not mistake this project's HEAD for a vendored benchmark revision."""
+    pinned=json.loads((ROOT/'vendor/UPSTREAM_REVISIONS.json').read_text())
+    commits={}
+    for name in ['coremark','embench']:
+        directory=ROOT/'vendor'/name
+        if (directory/'.git').exists():
+            commits[name]=subprocess.check_output(['git','-C',str(directory),'rev-parse','HEAD'],text=True).strip()
+        else:
+            commits[name]=pinned[name]
+    return commits
 def build(name,iterations=1,blocks=64,local_scale=None,memory_bytes=524288,profile='simulation'):
     cc=compiler();out=ROOT/('fpga_images' if profile=='fpga' else 'images')/name;out.mkdir(parents=True,exist_ok=True)
     flags=['-march=rv32i_zicsr_zicntr','-mabi=ilp32','-O2','-std=gnu11','-g','-ffreestanding','-fno-builtin','-ffunction-sections','-fdata-sections','-msmall-data-limit=0','-mno-relax']
@@ -68,9 +80,7 @@ def build(name,iterations=1,blocks=64,local_scale=None,memory_bytes=524288,profi
         # Full initialization avoids unspecified contents and short-file warnings.
         with (out/'firmware.mem').open('w') as f:
             for (word,) in struct.iter_unpack('<I',binary+bytes(memory_bytes-len(binary))):f.write(f'{word:08x}\n')
-    commits={}
-    for repo in ['coremark','embench']:
-        commits[repo]=subprocess.check_output(['git','-C',str(ROOT/'vendor'/repo),'rev-parse','HEAD'],text=True).strip()
+    commits=upstream_revisions()
     manifest={'workload':name,'compiler':subprocess.check_output([str(cc),'--version'],text=True).splitlines()[0],'flags':flags,'definitions':defines,'upstream_commits':commits,'binary_bytes':len(binary),'elf_sha256':hashlib.sha256(elf.read_bytes()).hexdigest(),'aes_blocks':blocks if name=='aes_like' else None,'coremark_iterations':iterations if name=='coremark' else None,'official_score':False,'embench_global_scale':1 if name.startswith('embench_') else None,'embench_local_scale_override':local_scale if name.startswith('embench_') else None}
     manifest.update(profile=profile,memory_bytes=memory_bytes)
     (out/'manifest.json').write_text(json.dumps(manifest,indent=2))
