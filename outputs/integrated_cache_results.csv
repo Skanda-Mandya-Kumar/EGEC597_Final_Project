@@ -1,0 +1,2 @@
+sets,ways,line_bytes,capacity_bytes,policy,memory_latency_cycles,clock_period_ns,clock_mhz,result,accesses,hits,misses,writebacks,stall_cycles,instruction_requests,data_requests,active_cycles,elapsed_ns,hit_rate,miss_rate,stall_cycles_per_access
+16,4,16,1024,0,10,10,100.000000,12,10,7,3,0,150,8,2,180,1800.000000,0.700000,0.300000,15.000000
