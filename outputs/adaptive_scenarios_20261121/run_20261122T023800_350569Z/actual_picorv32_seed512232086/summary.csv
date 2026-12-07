@@ -1,0 +1,2 @@
+cycles,hits,misses,evictions,writebacks,stalls,transitions,flushes,max_level,final_level
+186838,21609,1391,1371,1,124808,4,2,2,0

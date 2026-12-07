@@ -1,0 +1,2 @@
+case,seed,cycles,hits,misses,evictions,writebacks,stalls,transitions,flushes,flush_writebacks,max_level,final_level,normal_cycles,alert_cycles,hardened_cycles
+2,20281135,52986,1162,757,716,183,43483,4,2,18,2,0,10411,11370,31205

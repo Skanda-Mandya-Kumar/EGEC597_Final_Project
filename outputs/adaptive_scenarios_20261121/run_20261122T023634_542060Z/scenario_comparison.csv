@@ -1,0 +1,7 @@
+alert_cycles,case,cycles,evictions,final_level,flush_writebacks,flushes,folder,hardened_cycles,hits,max_level,misses,normal_cycles,scenario,seed,stalls,traffic_sha256,transitions,writebacks
+0,0,5026,0,0,0,0,normal_locality_seed20261121,0,588,0,6,5026,normal_locality,20261121,2022,76b78a04d211d7eb0fbe2c6ff537e8a36792a9b84635a347e1217ae844c1748d,0,0
+3736,1,12698,116,0,0,0,alert_then_recovery_seed20271128,0,635,1,133,8962,alert_then_recovery,20271128,8824,9e2c0388f7f661bfc6a0260523150c3e267e4a3d3d48567ca3c85a45ff775a09,2,30
+11370,2,52986,716,0,18,2,sustained_then_quiet_seed20281135,31205,1162,2,757,10411,sustained_then_quiet,20281135,43483,b4bdc811480332820e0b3cbede3c80ca456f7ae8202c27c8e4a9da9391788207,4,183
+10920,3,25199,229,0,0,2,sustained_then_idle_seed20291142,4247,23,2,234,10032,sustained_then_idle,20291142,12752,728f5537ae5b3151ba639d73cc269c84bbc100fe20f63687390723430e8e4372,4,64
+7398,4,25607,243,0,0,0,separated_bursts_seed20301149,0,1267,1,269,18209,separated_bursts,20301149,17848,d08cb786c7ef2341fbc1464969931dafce6937f37f114be9237ae0191cf11242,4,62
+10165,5,35195,427,0,11,2,benign_stream_false_positive_seed20311156,15868,1130,2,534,9162,benign_stream_false_positive,20311156,26915,20eb2d3bcc4e5d289b92ab26b480a595e92a275aca99964f943aff709b92a5bf,4,11

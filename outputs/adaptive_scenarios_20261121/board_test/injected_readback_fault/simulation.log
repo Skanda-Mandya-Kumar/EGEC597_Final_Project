@@ -1,0 +1,3 @@
+phase=1 level=0 partition=0
+PASS injected readback corruption detected by hardware checker
+C:\Users\SKANDA MK\Documents\Codex\2026-10-01\take\PicoRV32_Project\sim\tb_cache_board_stimulus.v:19: $finish called at 3050000 (1ps)

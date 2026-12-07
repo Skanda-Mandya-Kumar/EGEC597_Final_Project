@@ -1,0 +1,25 @@
+#-----------------------------------------------------------
+# Vivado v2021.1 (64-bit)
+# SW Build 3247384 on Thu Jun 10 19:36:33 MDT 2021
+# IP Build 3246043 on Fri Jun 11 00:30:35 MDT 2021
+# Start of session at: Sat Nov 21 18:57:06 2026
+# Process ID: 25576
+# Current directory: C:/Xilinx/Vivado/2021.1/bin
+# Command line: vivado.exe -mode batch -nojournal -log C:/Users/SKANDA MK/Documents/Codex/2026-10-01/take/outputs/adaptive_scenarios_20261121/board_direct.log -source C:/Users/SKANDA MK/Documents/Codex/2026-10-01/take/outputs/adaptive_scenarios_20261121/build_board_direct.tcl
+# Log file: C:/Users/SKANDA MK/Documents/Codex/2026-10-01/take/outputs/adaptive_scenarios_20261121/board_direct.log
+# Journal file: 
+#-----------------------------------------------------------
+CRITICAL WARNING: [Common 17-741] No write access right to the local Tcl store at 'C'. XilinxTclStore is reverted to the installation area. If you want to use local Tcl Store, please change the access right and relaunch Vivado.
+source {C:/Users/SKANDA MK/Documents/Codex/2026-10-01/take/outputs/adaptive_scenarios_20261121/build_board_direct.tcl}
+# set root {C:/Users/SKANDA MK/Documents/Codex/2026-10-01/take}
+# cd $root
+# set reports [file join $root outputs adaptive_scenarios_20261121 board_reports]
+# file mkdir $reports
+# foreach name {picorv32 backing_memory cache_security_monitor soc_top cache_board_stimulus nexys4ddr_adaptive_demo_top uart_metrics uart_tx} {
+#  read_verilog [list [file join $root PicoRV32_Project rtl ${name}.v]]
+# }
+# set clockdir [file join $root work adaptive_board adaptive_board.gen sources_1 ip clk_50m]
+# read_verilog [list [file join $clockdir clk_50m.v] [file join $clockdir clk_50m_clk_wiz.v]]
+# read_xdc [file join $root outputs cache_lab constraints nexys4ddr.xdc]
+ERROR: [Common 17-275] File does not exist [C:/Users/SKANDA.xdc]
+INFO: [Common 17-206] Exiting Vivado at Sat Nov 21 18:57:15 2026...

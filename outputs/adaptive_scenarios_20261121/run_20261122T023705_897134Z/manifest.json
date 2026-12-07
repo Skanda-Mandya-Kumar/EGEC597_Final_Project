@@ -1,0 +1,62 @@
+{
+  "source": "RTL simulation, synthetic traffic",
+  "base_seed": 734921,
+  "clock_hz": 50000000,
+  "parameters": {
+    "sets": 16,
+    "ways": 4,
+    "line_bytes": 16,
+    "latency": 10,
+    "window": 128,
+    "miss_limit": 64,
+    "evict_limit": 16,
+    "quiet_windows": 3,
+    "simulation_idle_cycles": 4096,
+    "hardware_default_idle_cycles": 50000000
+  },
+  "rtl_sha256": {
+    "cache_security_monitor.v": "20b624591eca7842a4a57c3545e2968ed0d79eb157912e8be21ad9ecc1cc3bac",
+    "picorv32.v": "fd142889e8178ef67f1cff17cb2d18b3adae56fcae2badf7cbcc4c4f5ac7960e",
+    "backing_memory.v": "6fc54d054ebf6e55ed23050709b1119af62c647f7377d19b99baa797603fc098",
+    "soc_top.v": "19cfea4274be3d1e40a2242cc2a879bba7f1a3e118afa15b347f756702620ffa"
+  },
+  "cases": [
+    {
+      "case": "0",
+      "seed": "734921",
+      "cycles": "5197",
+      "hits": "583",
+      "misses": "10",
+      "evictions": "0",
+      "writebacks": "0",
+      "stalls": "2179",
+      "transitions": "0",
+      "flushes": "0",
+      "flush_writebacks": "0",
+      "max_level": "0",
+      "final_level": "0",
+      "normal_cycles": "5197",
+      "alert_cycles": "0",
+      "hardened_cycles": "0",
+      "scenario": "normal_locality",
+      "folder": "normal_locality_seed734921",
+      "traffic_sha256": "b82930fcaedc18be03f87caabe39f032aaf412dc6273d25c318d63ea961b850f"
+    },
+    {
+      "cycles": "179507",
+      "hits": "22003",
+      "misses": "1183",
+      "evictions": "1163",
+      "writebacks": "1",
+      "stalls": "117046",
+      "transitions": "4",
+      "flushes": "2",
+      "max_level": "2",
+      "final_level": "0",
+      "scenario": "actual_picorv32",
+      "seed": 734921,
+      "folder": "actual_picorv32_seed734921",
+      "traffic_sha256": "e730499bd5a61b3b8e62bf89d33bfc3389dd5d86ef1f6741cb75be9ae0f71e41"
+    }
+  ]
+}

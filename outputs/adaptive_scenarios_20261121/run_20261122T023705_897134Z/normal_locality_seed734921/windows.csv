@@ -1,0 +1,5 @@
+cycle,phase,accesses,misses,evictions,suspicious,level_before,level_after
+1436,1,128,10,0,0,0,0
+2471,1,128,0,0,0,0,0
+3510,1,128,0,0,0,0,0
+4530,1,128,0,0,0,0,0

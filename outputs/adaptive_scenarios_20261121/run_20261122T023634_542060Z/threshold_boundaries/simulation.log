@@ -1,0 +1,2 @@
+PASS exact thresholds, paused monitoring, busy request guard, and idle recovery
+C:\Users\SKANDA MK\Documents\Codex\2026-10-01\take\PicoRV32_Project\sim\tb_monitor_boundaries.v:26: $finish called at 19000000 (1ps)

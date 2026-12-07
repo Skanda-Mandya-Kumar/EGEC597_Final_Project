@@ -1,0 +1,27 @@
+{
+  "created_utc": "2026-11-22T03:09:37.854234+00:00",
+  "top": "nexys4ddr_adaptive_demo_top",
+  "part": "xc7a100tcsg324-1",
+  "fabric_clock_hz": 50000000,
+  "cpu_execution": false,
+  "traffic_source": "synthesizable Verilog native master",
+  "wns_ns": 2.932,
+  "whs_ns": 0.09,
+  "wpws_ns": 3.0,
+  "tns_ns": 0,
+  "ths_ns": 0,
+  "tpws_ns": 0,
+  "drc_violations": 0,
+  "programmed_on_board": false,
+  "sha256": {
+    "PicoRV32_Project\\rtl\\picorv32.v": "fd142889e8178ef67f1cff17cb2d18b3adae56fcae2badf7cbcc4c4f5ac7960e",
+    "PicoRV32_Project\\rtl\\backing_memory.v": "6fc54d054ebf6e55ed23050709b1119af62c647f7377d19b99baa797603fc098",
+    "PicoRV32_Project\\rtl\\cache_security_monitor.v": "20b624591eca7842a4a57c3545e2968ed0d79eb157912e8be21ad9ecc1cc3bac",
+    "PicoRV32_Project\\rtl\\soc_top.v": "db883850d6ff28186879d39b7716c90834c0f1199d88d90af710cdadcb02cf47",
+    "PicoRV32_Project\\rtl\\cache_board_stimulus.v": "c5233cf5389c32ef303b2f5dd54ff60b903b6ccc2b39605caf81e1c05c0ac3fd",
+    "PicoRV32_Project\\rtl\\nexys4ddr_adaptive_demo_top.v": "d6124238111d49ad4c2ab410b6dbcc35f66f5d6a75430d254b1d96d80fa57ec2",
+    "PicoRV32_Project\\rtl\\uart_metrics.v": "6ec704897a9c3159abbf4434eb9e8c42a38b11f8927d8919221697832189c11a",
+    "PicoRV32_Project\\rtl\\uart_tx.v": "b20c7274406b1ce7f52d9f88cfd44d3cdd2fd55a863a5b76d66f672d7854579e",
+    "outputs\\adaptive_scenarios_20261121\\board_reports\\adaptive_demo.bit": "a802844c7a402d4fb57d3657086d027d5e95ecf57280e5884112bc7cbc23d34b"
+  }
+}

@@ -1,0 +1,13 @@
+phase=1 level=0 partition=0
+phase=2 level=0 partition=0
+phase=3 level=2 partition=1
+phase=4 level=0 partition=0
+phase=5 level=2 partition=1
+phase=1 level=0 partition=0
+phase=2 level=0 partition=0
+phase=3 level=2 partition=1
+phase=4 level=0 partition=0
+phase=5 level=2 partition=1
+phase=1 level=0 partition=0
+PASS synthesizable board stimulus, two complete cycles, all levels, quiet and idle recovery
+C:\Users\SKANDA MK\Documents\Codex\2026-10-01\take\PicoRV32_Project\sim\tb_cache_board_stimulus.v:24: $finish called at 24000170000 (1ps)

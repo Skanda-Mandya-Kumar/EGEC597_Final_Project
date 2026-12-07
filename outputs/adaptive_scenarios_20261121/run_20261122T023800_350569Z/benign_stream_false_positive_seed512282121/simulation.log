@@ -1,0 +1,2 @@
+PASS scenario=5 seed=512282121 max_level=2 final=Normal verified_written_words=32
+C:\Users\SKANDA MK\Documents\Codex\2026-10-01\take\PicoRV32_Project\sim\tb_adaptive_scenarios.v:137: $finish called at 704860000 (1ps)
