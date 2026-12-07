@@ -1,0 +1,42 @@
+{
+  "workload": "coremark",
+  "compiler": "riscv-none-elf-gcc.exe (xPack GNU RISC-V Embedded GCC x86_64) 15.2.0",
+  "flags": [
+    "-march=rv32i_zicsr_zicntr",
+    "-mabi=ilp32",
+    "-O2",
+    "-std=gnu11",
+    "-g",
+    "-ffreestanding",
+    "-fno-builtin",
+    "-ffunction-sections",
+    "-fdata-sections",
+    "-msmall-data-limit=0",
+    "-mno-relax"
+  ],
+  "definitions": [
+    "-DHAS_FLOAT=0",
+    "-DHAS_TIME_H=0",
+    "-DUSE_CLOCK=0",
+    "-DHAS_STDIO=0",
+    "-DHAS_PRINTF=0",
+    "-DMAIN_HAS_NOARGC=1",
+    "-DMEM_METHOD=MEM_STATIC",
+    "-DTOTAL_DATA_SIZE=2000",
+    "-DITERATIONS=1",
+    "-DFLAGS_STR=\"RV32I O2 cache experiment\""
+  ],
+  "upstream_commits": {
+    "coremark": "1f483d5b8316753a742cbf5590caf5bd0a4e4777",
+    "embench": "09c2ed8c3b7008c95d08b038de4a3f6dc103ed70"
+  },
+  "binary_bytes": 83052,
+  "elf_sha256": "1be765e508ac65370677b2d0fd065cb63f6d2a5eda9e451affec397892a5c9cf",
+  "aes_blocks": null,
+  "coremark_iterations": 1,
+  "official_score": false,
+  "embench_global_scale": null,
+  "embench_local_scale_override": null,
+  "profile": "fpga",
+  "memory_bytes": 131072
+}

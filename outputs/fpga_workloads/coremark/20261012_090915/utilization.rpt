@@ -1,0 +1,35 @@
+Copyright 1986-2021 Xilinx, Inc. All Rights Reserved.
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2021.1 (win64) Build 3247384 Thu Jun 10 19:36:33 MDT 2021
+| Date         : Mon Oct 12 09:09:15 2026
+| Host         : DESKTOP-1NBJPS6 running 64-bit major release  (build 9200)
+| Command      : report_utilization -hierarchical -file {C:/Users/SKANDA MK/Documents/Codex/2026-10-01/take/outputs/fpga_workloads/coremark/20261012_090915/utilization.rpt}
+| Design       : nexys4ddr_coremark_top
+| Device       : 7a100tcsg324-1
+| Design State : Routed
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++----------------------------+----------------+------------+------------+---------+------+------+--------+--------+------------+
+|          Instance          |     Module     | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs | RAMB36 | RAMB18 | DSP Blocks |
++----------------------------+----------------+------------+------------+---------+------+------+--------+--------+------------+
+| nexys4ddr_coremark_top     |          (top) |       3224 |       2828 |     396 |    0 | 2627 |     32 |      0 |          0 |
+|   (nexys4ddr_coremark_top) |          (top) |          0 |          0 |       0 |    0 |    0 |      0 |      0 |          0 |
+|   board_system             |  nexys4ddr_top |       3224 |       2828 |     396 |    0 | 2627 |     32 |      0 |          0 |
+|     (board_system)         |  nexys4ddr_top |         10 |         10 |       0 |    0 |    4 |      0 |      0 |          0 |
+|     system                 |        soc_top |       3215 |       2819 |     396 |    0 | 2623 |     32 |      0 |          0 |
+|       (system)             |        soc_top |       1959 |       1607 |     352 |    0 | 2016 |      0 |      0 |          0 |
+|       cpu                  |       picorv32 |        903 |        859 |      44 |    0 |  575 |      0 |      0 |          0 |
+|       ram                  | backing_memory |        357 |        357 |       0 |    0 |   32 |     32 |      0 |          0 |
++----------------------------+----------------+------------+------------+---------+------+------+--------+--------+------------+
+* Note: The sum of lower-level cells may be larger than their parent cells total, due to cross-hierarchy LUT combining
+
+
