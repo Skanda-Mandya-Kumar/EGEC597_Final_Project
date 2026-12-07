@@ -1,0 +1,2 @@
+PASS unchanged AES-like FPGA firmware on real PicoRV32 in all four security modes
+C:\Users\SKANDA MK\Documents\Codex\2026-10-01\take\PicoRV32_Project\sim\tb_security_aes.v:18: $finish called at 27724006000 (1ps)

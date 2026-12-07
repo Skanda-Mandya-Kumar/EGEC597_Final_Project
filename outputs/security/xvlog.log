@@ -1,0 +1,12 @@
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/SKANDA MK/Documents/Codex/2026-10-01/take/PicoRV32_Project/sim/tb_security_monitor.v" into library work
+INFO: [VRFC 10-311] analyzing module tb_security_monitor
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/SKANDA MK/Documents/Codex/2026-10-01/take/PicoRV32_Project/sim/tb_security_fixed.v" into library work
+INFO: [VRFC 10-311] analyzing module tb_security_fixed
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/SKANDA MK/Documents/Codex/2026-10-01/take/PicoRV32_Project/sim/tb_security_cache.v" into library work
+INFO: [VRFC 10-311] analyzing module tb_security_cache
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/SKANDA MK/Documents/Codex/2026-10-01/take/PicoRV32_Project/sim/tb_security_adaptive.v" into library work
+INFO: [VRFC 10-311] analyzing module tb_security_adaptive
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/SKANDA MK/Documents/Codex/2026-10-01/take/PicoRV32_Project/sim/tb_security_uart.v" into library work
+INFO: [VRFC 10-311] analyzing module tb_security_uart
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/SKANDA MK/Documents/Codex/2026-10-01/take/PicoRV32_Project/sim/tb_security_aes.v" into library work
+INFO: [VRFC 10-311] analyzing module tb_security_aes

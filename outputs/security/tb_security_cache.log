@@ -1,0 +1,2 @@
+PASS cache partitions, dirty flush on enable/disable, eviction readback
+C:\Users\SKANDA MK\Documents\Codex\2026-10-01\take\PicoRV32_Project\sim\tb_security_cache.v:61: $finish called at 5220000 (1ps)
