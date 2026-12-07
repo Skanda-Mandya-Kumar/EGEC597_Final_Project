@@ -1,0 +1,13 @@
+{
+  "runs": 3,
+  "interval_rows": 720,
+  "intervals_per_trace": 60,
+  "transitions_each": [
+    14,
+    14,
+    14
+  ],
+  "per_mode_access_reconciled": true,
+  "seed_selector_recalculation_checked": true,
+  "inputs_equal_all_policies": true
+}

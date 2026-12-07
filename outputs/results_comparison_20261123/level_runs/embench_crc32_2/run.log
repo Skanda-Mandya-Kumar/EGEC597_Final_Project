@@ -1,0 +1,2 @@
+PASS config=2 cycles=288368 hits=38998 misses=990
+C:\Users\SKANDA MK\Documents\Codex\2026-10-01\take\PicoRV32_Project\sim\tb_cache_level_benchmarks.v:19: $finish called at 5787530000 (1ps)

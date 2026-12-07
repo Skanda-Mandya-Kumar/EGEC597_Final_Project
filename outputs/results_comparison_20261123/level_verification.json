@@ -1,0 +1,8 @@
+{
+  "workload_comparisons": 12,
+  "paired_trace_results": 36,
+  "prior_baselines_match": true,
+  "read_checks_passed": true,
+  "adaptive_recovery_checked": true,
+  "formula_dependency_checked": true
+}

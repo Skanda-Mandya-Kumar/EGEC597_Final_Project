@@ -1,0 +1,5 @@
+config,hits,misses,evictions,writebacks,stalls,transitions,flushes,max_level,final_level
+0,13,244,240,64,13091,0,0,0,0
+1,14,243,239,63,13011,0,0,0,0
+2,13,244,240,63,13112,0,1,0,0
+3,13,244,239,65,13195,4,2,2,0

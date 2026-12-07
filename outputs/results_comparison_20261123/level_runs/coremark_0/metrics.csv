@@ -1,0 +1,2 @@
+config,cycles,hits,misses,evictions,writebacks,stalls,transitions,suspicious_windows,flushes,flush_writebacks,max_level,final_level,checksum_hex
+0,5792444,916488,8054,8054,854,3129946,0,0,0,0,0,0,00000000

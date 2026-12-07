@@ -1,0 +1,2 @@
+PASS dynamic four-policy comparison, all reads/ways verified, transitions=14
+C:\Users\SKANDA MK\Documents\Codex\2026-10-01\take\PicoRV32_Project\sim\tb_dynamic_cache_levels.v:83: $finish called at 5333880000 (1ps)
