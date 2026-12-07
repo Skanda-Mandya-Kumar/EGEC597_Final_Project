@@ -1,0 +1,4 @@
+{"kind":"notice","message":"Cell search matched 0 entries."}
+MONO_WASM: WebAssembly resource does not have the expected content type "application/wasm", so falling back to slower ArrayBuffer instantiation.
+Inspect result written to file: C:\Users\SKANDA MK\Documents\Codex\2026-10-01\take\outputs\adaptive_benchmarks_20261206\CoreMark_Embench_Adaptive_Comparison.xlsx.inspect.ndjson
+EXPORTED CoreMark_Embench_Adaptive_Comparison.xlsx

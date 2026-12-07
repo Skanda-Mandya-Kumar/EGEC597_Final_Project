@@ -1,0 +1,2 @@
+PASS benchmark mode=0 hits=56721 misses=2840
+C:\Users\SKANDA MK\Documents\Codex\2026-10-01\take\outputs\adaptive_benchmarks_20261206\tb_benchmark_dynamic.v:64: $finish called at 9474140000 (1ps)

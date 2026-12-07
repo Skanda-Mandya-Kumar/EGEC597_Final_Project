@@ -1,0 +1,24 @@
+C:/Users/SKANDA MK/Documents/Codex/2026-10-01/take/work/toolchain/xpack-riscv-none-elf-gcc-15.2.0-1/bin/../lib/gcc/riscv-none-elf/15.2.0/../../../../riscv-none-elf/bin/ld.exe: warning: C:\Users\SKANDA MK\Documents\Codex\2026-10-01\take\outputs\adaptive_benchmarks_20261206\firmware\coremark\firmware.elf has a LOAD segment with RWX permissions
+C:/Users/SKANDA MK/Documents/Codex/2026-10-01/take/work/toolchain/xpack-riscv-none-elf-gcc-15.2.0-1/bin/../lib/gcc/riscv-none-elf/15.2.0/../../../../riscv-none-elf/bin/ld.exe: warning: C:\Users\SKANDA MK\Documents\Codex\2026-10-01\take\outputs\adaptive_benchmarks_20261206\firmware\embench_crc32\firmware.elf has a LOAD segment with RWX permissions
+PASS coremark Normal {'cycles': 6014477, 'hits': 933275, 'misses': 10834, 'accesses': 944109, 'evictions': 10834, 'writebacks': 858, 'stalls': 3300007, 'transitions': 0, 'flushes': 0, 'flush_writebacks': 0}
+PASS coremark Adaptive {'cycles': 6015493, 'hits': 933259, 'misses': 10850, 'accesses': 944109, 'evictions': 10764, 'writebacks': 861, 'stalls': 3301023, 'transitions': 8, 'flushes': 4, 'flush_writebacks': 23}
+PASS coremark Alert {'cycles': 6049795, 'hits': 932587, 'misses': 11522, 'accesses': 944109, 'evictions': 11522, 'writebacks': 1053, 'stalls': 3335327, 'transitions': 0, 'flushes': 0, 'flush_writebacks': 0}
+PASS embench_crc32 Alert {'cycles': 473954, 'hits': 56701, 'misses': 2860, 'accesses': 59561, 'evictions': 2808, 'writebacks': 19, 'stalls': 293843, 'transitions': 0, 'flushes': 0, 'flush_writebacks': 0}
+PASS embench_crc32 Normal {'cycles': 472602, 'hits': 56721, 'misses': 2840, 'accesses': 59561, 'evictions': 2788, 'writebacks': 5, 'stalls': 292483, 'transitions': 0, 'flushes': 0, 'flush_writebacks': 0}
+PASS embench_crc32 Adaptive {'cycles': 473380, 'hits': 56711, 'misses': 2850, 'accesses': 59561, 'evictions': 2762, 'writebacks': 8, 'stalls': 293261, 'transitions': 8, 'flushes': 4, 'flush_writebacks': 4}
+Traceback (most recent call last):
+  File "C:\Users\SKANDA MK\Documents\Codex\2026-10-01\take\outputs\adaptive_benchmarks_20261206\run.py", line 79, in <module>
+    for r in rows:
+                   
+  File "C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1119-907-0_26.1119.907.0_x64__3k8sg7r9htsxt\dependencies\python\Lib\concurrent\futures\_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1119-907-0_26.1119.907.0_x64__3k8sg7r9htsxt\dependencies\python\Lib\concurrent\futures\_base.py", line 401, in __get_result
+    raise self._exception
+  File "C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1119-907-0_26.1119.907.0_x64__3k8sg7r9htsxt\dependencies\python\Lib\concurrent\futures\thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\SKANDA MK\Documents\Codex\2026-10-01\take\outputs\adaptive_benchmarks_20261206\run.py", line 64, in execute
+    def read(name):return [{k:int(v)for k,v in row.items()}for row in csv.DictReader((folder/name).open())]
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('coremark', 2, 'flushes')

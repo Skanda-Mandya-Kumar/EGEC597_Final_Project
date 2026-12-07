@@ -1,0 +1,2 @@
+cycles,hits,misses,accesses,evictions,writebacks,stalls,transitions,flushes,flush_writebacks
+6315267,925746,18363,944109,18363,860,3601247,0,1,0

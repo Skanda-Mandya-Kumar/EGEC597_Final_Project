@@ -1,0 +1,4 @@
+mode,hits,misses,evictions,writebacks,stalls
+0,0,0,0,0,0
+1,0,0,0,0,0
+2,55944,3617,3592,58,325683

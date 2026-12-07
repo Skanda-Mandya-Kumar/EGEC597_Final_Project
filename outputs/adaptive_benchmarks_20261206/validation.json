@@ -1,0 +1,74 @@
+[
+  {
+    "workload": "coremark",
+    "policy": "Normal",
+    "intervals": 7376,
+    "mode_stall_sum": 3300007,
+    "summary_stalls": 3300007,
+    "mode_writeback_sum": 858,
+    "summary_writebacks": 858
+  },
+  {
+    "workload": "coremark",
+    "policy": "Alert",
+    "intervals": 7376,
+    "mode_stall_sum": 3335327,
+    "summary_stalls": 3335327,
+    "mode_writeback_sum": 1053,
+    "summary_writebacks": 1053
+  },
+  {
+    "workload": "coremark",
+    "policy": "Hardened",
+    "intervals": 7376,
+    "mode_stall_sum": 3601247,
+    "summary_stalls": 3601247,
+    "mode_writeback_sum": 860,
+    "summary_writebacks": 860
+  },
+  {
+    "workload": "coremark",
+    "policy": "Adaptive",
+    "intervals": 7376,
+    "mode_stall_sum": 3301023,
+    "summary_stalls": 3301023,
+    "mode_writeback_sum": 861,
+    "summary_writebacks": 861
+  },
+  {
+    "workload": "embench_crc32",
+    "policy": "Normal",
+    "intervals": 466,
+    "mode_stall_sum": 292483,
+    "summary_stalls": 292483,
+    "mode_writeback_sum": 5,
+    "summary_writebacks": 5
+  },
+  {
+    "workload": "embench_crc32",
+    "policy": "Alert",
+    "intervals": 466,
+    "mode_stall_sum": 293843,
+    "summary_stalls": 293843,
+    "mode_writeback_sum": 19,
+    "summary_writebacks": 19
+  },
+  {
+    "workload": "embench_crc32",
+    "policy": "Hardened",
+    "intervals": 466,
+    "mode_stall_sum": 325683,
+    "summary_stalls": 325683,
+    "mode_writeback_sum": 58,
+    "summary_writebacks": 58
+  },
+  {
+    "workload": "embench_crc32",
+    "policy": "Adaptive",
+    "intervals": 466,
+    "mode_stall_sum": 293261,
+    "summary_stalls": 293261,
+    "mode_writeback_sum": 8,
+    "summary_writebacks": 8
+  }
+]

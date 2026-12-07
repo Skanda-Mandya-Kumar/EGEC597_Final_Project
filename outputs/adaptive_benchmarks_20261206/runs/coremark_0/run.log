@@ -1,0 +1,5 @@
+PROGRESS mode=0 cycle=2000000 phase=3
+PROGRESS mode=0 cycle=4000000 phase=3
+PROGRESS mode=0 cycle=6000000 phase=3
+PASS benchmark mode=0 hits=933275 misses=10834
+C:\Users\SKANDA MK\Documents\Codex\2026-10-01\take\outputs\adaptive_benchmarks_20261206\tb_benchmark_dynamic.v:64: $finish called at 136803880000 (1ps)
