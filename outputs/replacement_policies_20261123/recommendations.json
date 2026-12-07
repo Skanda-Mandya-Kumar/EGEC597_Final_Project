@@ -1,0 +1,35 @@
+[
+  {
+    "workload": "AES",
+    "fastest": [
+      "LRU"
+    ],
+    "cycles": 2642633,
+    "fewest_misses": [
+      "LRU"
+    ],
+    "misses": 749
+  },
+  {
+    "workload": "CoreMark",
+    "fastest": [
+      "LRU"
+    ],
+    "cycles": 5792444,
+    "fewest_misses": [
+      "LRU"
+    ],
+    "misses": 8054
+  },
+  {
+    "workload": "Embench",
+    "fastest": [
+      "LRU"
+    ],
+    "cycles": 257530,
+    "fewest_misses": [
+      "LRU"
+    ],
+    "misses": 232
+  }
+]

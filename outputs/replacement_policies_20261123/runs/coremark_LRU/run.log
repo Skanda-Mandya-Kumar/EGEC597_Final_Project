@@ -1,0 +1,8 @@
+PROGRESS policy=0 cycles=1000000 pc=00012bd8
+PROGRESS policy=0 cycles=2000000 pc=00012bc4
+PROGRESS policy=0 cycles=3000000 pc=00012bd8
+PROGRESS policy=0 cycles=4000000 pc=00001e10
+PROGRESS policy=0 cycles=5000000 pc=00012bd4
+PROGRESS policy=0 cycles=6000000 pc=0000a1e0
+PASS policy=0 cycles=5792444 hits=916488 misses=8054
+C:\Users\SKANDA MK\Documents\Codex\2026-10-01\take\PicoRV32_Project\sim\tb_replacement_benchmarks.v:55: $finish called at 132638370000 (1ps)

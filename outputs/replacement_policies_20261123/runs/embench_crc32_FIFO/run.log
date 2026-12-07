@@ -1,0 +1,2 @@
+PASS policy=1 cycles=258684 hits=39729 misses=259
+C:\Users\SKANDA MK\Documents\Codex\2026-10-01\take\PicoRV32_Project\sim\tb_replacement_benchmarks.v:55: $finish called at 5191770000 (1ps)

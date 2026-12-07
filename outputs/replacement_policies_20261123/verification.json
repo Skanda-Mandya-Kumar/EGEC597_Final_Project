@@ -1,0 +1,41 @@
+{
+  "completed_runs": 12,
+  "identities_checked": true,
+  "policy_rules_checked": true,
+  "recommendations": [
+    {
+      "workload": "AES",
+      "fastest": [
+        "LRU"
+      ],
+      "cycles": 2642633,
+      "fewest_misses": [
+        "LRU"
+      ],
+      "misses": 749
+    },
+    {
+      "workload": "CoreMark",
+      "fastest": [
+        "LRU"
+      ],
+      "cycles": 5792444,
+      "fewest_misses": [
+        "LRU"
+      ],
+      "misses": 8054
+    },
+    {
+      "workload": "Embench",
+      "fastest": [
+        "LRU"
+      ],
+      "cycles": 257530,
+      "fewest_misses": [
+        "LRU"
+      ],
+      "misses": 232
+    }
+  ],
+  "recalculation_checked": true
+}

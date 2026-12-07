@@ -1,0 +1,4 @@
+PROGRESS policy=1 cycles=1000000 pc=00000138
+PROGRESS policy=1 cycles=2000000 pc=00000190
+PASS policy=1 cycles=2657087 hits=441010 misses=1103
+C:\Users\SKANDA MK\Documents\Codex\2026-10-01\take\PicoRV32_Project\sim\tb_replacement_benchmarks.v:55: $finish called at 54743510000 (1ps)

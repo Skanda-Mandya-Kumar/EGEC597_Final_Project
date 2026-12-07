@@ -1,0 +1,2 @@
+policy_id,cycles,hits,misses,accesses,evictions,clean_evictions,dirty_evictions,writebacks,stalls,refill_lines,full_set_replacements,instruction_accesses,data_accesses,instruction_fetches,data_reads,data_writes,store_bytes,ram_read_words,ram_write_words,first_reference_misses,repeated_reference_misses,native_instructions,native_cpu_cycles,checksum_hex
+2,260401,39689,299,39988,245,237,8,8,132244,299,245,36903,3085,36903,2054,1031,4124,1196,32,85,214,35880,260401,00000000

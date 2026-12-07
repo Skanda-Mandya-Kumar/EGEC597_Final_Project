@@ -1,0 +1,12 @@
+PROGRESS policy=3 cycles=1000000 pc=0000159c
+PROGRESS policy=3 cycles=2000000 pc=00001a88
+PROGRESS policy=3 cycles=3000000 pc=00012bbc
+PROGRESS policy=3 cycles=4000000 pc=00012bd8
+PROGRESS policy=3 cycles=5000000 pc=00001d7c
+PROGRESS policy=3 cycles=6000000 pc=00001e30
+PROGRESS policy=3 cycles=7000000 pc=00012bc8
+PROGRESS policy=3 cycles=8000000 pc=00001dcc
+PROGRESS policy=3 cycles=9000000 pc=0000288c
+PROGRESS policy=3 cycles=10000000 pc=00003200
+PASS policy=3 cycles=8935508 hits=841967 misses=82575
+C:\Users\SKANDA MK\Documents\Codex\2026-10-01\take\PicoRV32_Project\sim\tb_replacement_benchmarks.v:55: $finish called at 205012450000 (1ps)
