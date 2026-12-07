@@ -1,0 +1,4 @@
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/SKANDA MK/Documents/Codex/2026-10-01/take/outputs/cache_lab/rtl/cache.sv" into library work
+INFO: [VRFC 10-311] analyzing module cache
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/SKANDA MK/Documents/Codex/2026-10-01/take/outputs/cache_lab/rtl/backing_memory.sv" into library work
+INFO: [VRFC 10-311] analyzing module backing_memory
