@@ -1,0 +1,34 @@
+{
+  "workload": "embench_crc32",
+  "compiler": "riscv-none-elf-gcc.exe (xPack GNU RISC-V Embedded GCC x86_64) 15.2.0",
+  "flags": [
+    "-march=rv32i_zicsr_zicntr",
+    "-mabi=ilp32",
+    "-O2",
+    "-std=gnu11",
+    "-g",
+    "-ffreestanding",
+    "-fno-builtin",
+    "-ffunction-sections",
+    "-fdata-sections",
+    "-msmall-data-limit=0",
+    "-mno-relax"
+  ],
+  "definitions": [
+    "-DCPU_MHZ=1",
+    "-DGLOBAL_SCALE_FACTOR=1"
+  ],
+  "upstream_commits": {
+    "coremark": "1f483d5b8316753a742cbf5590caf5bd0a4e4777",
+    "embench": "09c2ed8c3b7008c95d08b038de4a3f6dc103ed70"
+  },
+  "binary_bytes": 1484,
+  "elf_sha256": "37ff6db0bc242d129da52a8c54dbf9498e70f1dff4b77742bc132859057ced12",
+  "aes_blocks": null,
+  "coremark_iterations": null,
+  "official_score": false,
+  "embench_global_scale": 1,
+  "embench_local_scale_override": 1,
+  "profile": "fpga",
+  "memory_bytes": 131072
+}

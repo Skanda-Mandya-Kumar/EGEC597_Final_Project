@@ -1,0 +1,31 @@
+{
+  "workload": "embench_matmult-int",
+  "compiler": "riscv-none-elf-gcc.exe (xPack GNU RISC-V Embedded GCC x86_64) 15.2.0",
+  "flags": [
+    "-march=rv32i_zicsr_zicntr",
+    "-mabi=ilp32",
+    "-O2",
+    "-std=gnu11",
+    "-g",
+    "-ffreestanding",
+    "-fno-builtin",
+    "-ffunction-sections",
+    "-fdata-sections",
+    "-msmall-data-limit=0",
+    "-mno-relax"
+  ],
+  "definitions": [
+    "-DCPU_MHZ=1",
+    "-DGLOBAL_SCALE_FACTOR=1"
+  ],
+  "upstream_commits": {
+    "coremark": "1f483d5b8316753a742cbf5590caf5bd0a4e4777",
+    "embench": "09c2ed8c3b7008c95d08b038de4a3f6dc103ed70"
+  },
+  "binary_bytes": 3208,
+  "elf_sha256": "a0b55df381b788eed68ed1c655d74bec12204fb15b3454000e895a9cb1100fb5",
+  "aes_blocks": null,
+  "coremark_iterations": null,
+  "official_score": false,
+  "embench_scale": 1
+}

@@ -1,0 +1,31 @@
+{
+  "workload": "embench_picojpeg",
+  "compiler": "riscv-none-elf-gcc.exe (xPack GNU RISC-V Embedded GCC x86_64) 15.2.0",
+  "flags": [
+    "-march=rv32i_zicsr_zicntr",
+    "-mabi=ilp32",
+    "-O2",
+    "-std=gnu11",
+    "-g",
+    "-ffreestanding",
+    "-fno-builtin",
+    "-ffunction-sections",
+    "-fdata-sections",
+    "-msmall-data-limit=0",
+    "-mno-relax"
+  ],
+  "definitions": [
+    "-DCPU_MHZ=1",
+    "-DGLOBAL_SCALE_FACTOR=1"
+  ],
+  "upstream_commits": {
+    "coremark": "1f483d5b8316753a742cbf5590caf5bd0a4e4777",
+    "embench": "09c2ed8c3b7008c95d08b038de4a3f6dc103ed70"
+  },
+  "binary_bytes": 17400,
+  "elf_sha256": "9b9ab75b75faec97199432fc2a628de1e1448069dd503b6a82d07f449b6d572c",
+  "aes_blocks": null,
+  "coremark_iterations": null,
+  "official_score": false,
+  "embench_scale": 1
+}
