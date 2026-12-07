@@ -1,0 +1,13 @@
+#-----------------------------------------------------------
+# xsim v2021.1 (64-bit)
+# SW Build 3247384 on Thu Jun 10 19:36:33 MDT 2021
+# IP Build 3246043 on Fri Jun 11 00:30:35 MDT 2021
+# Start of session at: Mon Oct  5 08:09:39 2026
+# Process ID: 22688
+# Current directory: C:/Users/SKANDA MK/Documents/Codex/2026-10-01/take/work/cache_sim
+# Command line: xsim.exe -log C:\Users\SKANDA MK\Documents\Codex\2026-10-01\take\outputs\cache_lab\cache_test.log -mode tcl -source {xsim.dir/cache_test/xsim_script.tcl}
+# Log file: C:/Users/SKANDA MK/Documents/Codex/2026-10-01/take/outputs/cache_lab/cache_test.log
+# Journal file: C:/Users/SKANDA MK/Documents/Codex/2026-10-01/take/work/cache_sim\xsim.jou
+#-----------------------------------------------------------
+ERROR: [Common 17-217] Failed to load feature 'simulator'.
+INFO: [Common 17-206] Exiting xsim at Mon Oct  5 08:09:39 2026...
