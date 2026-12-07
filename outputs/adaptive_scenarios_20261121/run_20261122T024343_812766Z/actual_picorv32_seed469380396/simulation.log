@@ -1,0 +1,2 @@
+PASS real PicoRV32 firmware: Normal -> Alert -> Hardened -> Alert -> Normal, recovery AFTER measurement stop, memory self-check passed
+C:\Users\SKANDA MK\Documents\Codex\2026-10-01\take\PicoRV32_Project\sim\tb_adaptive_cpu_stress.v:39: $finish called at 3736671000 (1ps)

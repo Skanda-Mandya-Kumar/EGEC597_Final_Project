@@ -1,0 +1,2 @@
+cycles,total_execution_cycles,hits,misses,evictions,writebacks,stalls,transitions,flushes,max_level,final_level
+104690,186829,8538,1222,1209,1,78264,4,2,2,0

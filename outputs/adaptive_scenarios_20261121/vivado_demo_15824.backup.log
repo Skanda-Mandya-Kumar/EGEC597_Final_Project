@@ -1,0 +1,35 @@
+#-----------------------------------------------------------
+# Vivado v2021.1 (64-bit)
+# SW Build 3247384 on Thu Jun 10 19:36:33 MDT 2021
+# IP Build 3246043 on Fri Jun 11 00:30:35 MDT 2021
+# Start of session at: Sat Nov 21 18:40:03 2026
+# Process ID: 15824
+# Current directory: C:/Xilinx/Vivado/2021.1/bin
+# Command line: vivado.exe -mode batch -nojournal -log C:/Users/SKANDA MK/Documents/Codex/2026-10-01/take/outputs/adaptive_scenarios_20261121/vivado_demo.log -source C:/Users/SKANDA MK/Documents/Codex/2026-10-01/take/outputs/adaptive_scenarios_20261121/vivado_demo.tcl
+# Log file: C:/Users/SKANDA MK/Documents/Codex/2026-10-01/take/outputs/adaptive_scenarios_20261121/vivado_demo.log
+# Journal file: 
+#-----------------------------------------------------------
+CRITICAL WARNING: [Common 17-741] No write access right to the local Tcl store at 'C'. XilinxTclStore is reverted to the installation area. If you want to use local Tcl Store, please change the access right and relaunch Vivado.
+source {C:/Users/SKANDA MK/Documents/Codex/2026-10-01/take/outputs/adaptive_scenarios_20261121/vivado_demo.tcl}
+# set root {C:/Users/SKANDA MK/Documents/Codex/2026-10-01/take}
+# set out [file join $root outputs adaptive_scenarios_20261121]
+# set scenario 2
+# set seed 512236262
+# if {[llength $argv]>0} {set scenario [lindex $argv 0]}
+# if {[llength $argv]>1} {set seed [lindex $argv 1]}
+# if {$scenario ni {0 1 2 3 4 5}} {error {Scenario must be 0..5}}
+# create_project adaptive_demo [file join $out vivado_demo] -part xc7a100tcsg324-1 -force
+INFO: [ProjectBase 1-489] The host OS only allows 260 characters in a normal path. The project is stored in a path with more than 80 characters. If you experience issues with IP, Block Designs, or files not being found, please consider moving the project to a location with a shorter path. Alternately consider using the OS subst command to map part of the path to a drive letter.
+Current project path is 'C:/Users/SKANDA MK/Documents/Codex/2026-10-01/take/outputs/adaptive_scenarios_20261121/vivado_demo'
+create_project: Time (s): cpu = 00:00:02 ; elapsed = 00:00:13 . Memory (MB): peak = 1121.426 ; gain = 0.000
+# foreach name {picorv32 backing_memory cache_security_monitor soc_top} {
+#  add_files -norecurse [list [file join $root PicoRV32_Project rtl ${name}.v]]
+# }
+# add_files -fileset sim_1 -norecurse [list [file join $root PicoRV32_Project sim tb_adaptive_scenarios.v]]
+# set_property top soc_top [get_filesets sources_1]
+# set_property top tb_adaptive_scenarios [get_filesets sim_1]
+# set_property target_simulator XSim [current_project]
+# set_property xsim.simulate.runtime {0ns} [get_filesets sim_1]
+# set_property xsim.simulate.xsim.more_options "-testplusarg CASE=$scenario -testplusarg SEED=$seed" [get_filesets sim_1]
+ERROR: [Common 17-170] Unknown option '-testplusarg CASE=2 -testplusarg SEED=512236262', please type 'set_property -help' for usage info.
+INFO: [Common 17-206] Exiting Vivado at Sat Nov 21 18:40:33 2026...

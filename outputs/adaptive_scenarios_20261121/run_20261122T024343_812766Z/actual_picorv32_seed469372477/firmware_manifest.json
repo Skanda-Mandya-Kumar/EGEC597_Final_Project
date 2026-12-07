@@ -1,0 +1,53 @@
+{
+  "seed": 469372477,
+  "measurement_stops_before_recovery": true,
+  "node_order": [
+    8,
+    13,
+    0,
+    15,
+    14,
+    5,
+    4,
+    2,
+    3,
+    11,
+    9,
+    10,
+    12,
+    7,
+    6,
+    1
+  ],
+  "node_address_rule": "0x2000 + node*256 + 12",
+  "quiet_loops": [
+    1277,
+    2277
+  ],
+  "storm_sweeps": 93,
+  "data_address": 65652,
+  "labels": {
+    "quiet1": 60,
+    "after_storm": 100,
+    "quiet2": 132,
+    "halt": 176,
+    "fail": 180,
+    "fail_halt": 192,
+    "node8": 10252,
+    "node13": 11532,
+    "node0": 8204,
+    "node15": 12044,
+    "node14": 11788,
+    "node5": 9484,
+    "node4": 9228,
+    "node2": 8716,
+    "node3": 8972,
+    "node11": 11020,
+    "node9": 10508,
+    "node10": 10764,
+    "node12": 11276,
+    "node7": 9996,
+    "node6": 9740,
+    "node1": 8460
+  }
+}

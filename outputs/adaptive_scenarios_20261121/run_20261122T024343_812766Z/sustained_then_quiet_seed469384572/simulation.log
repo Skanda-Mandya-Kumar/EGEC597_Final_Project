@@ -1,0 +1,3 @@
+VCD info: dumpfile waveform.vcd opened for output.
+PASS scenario=2 seed=469384572 max_level=2 final=Normal verified_written_words=198
+C:\Users\SKANDA MK\Documents\Codex\2026-10-01\take\PicoRV32_Project\sim\tb_adaptive_scenarios.v:137: $finish called at 1152040000 (1ps)
