@@ -1,0 +1,15 @@
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/SKANDA MK/Documents/Codex/2026-10-01/take/PicoRV32_Project/rtl/picorv32.v" into library work
+INFO: [VRFC 10-311] analyzing module picorv32
+INFO: [VRFC 10-311] analyzing module picorv32_regs
+INFO: [VRFC 10-311] analyzing module picorv32_pcpi_mul
+INFO: [VRFC 10-311] analyzing module picorv32_pcpi_fast_mul
+INFO: [VRFC 10-311] analyzing module picorv32_pcpi_div
+INFO: [VRFC 10-311] analyzing module picorv32_axi
+INFO: [VRFC 10-311] analyzing module picorv32_axi_adapter
+INFO: [VRFC 10-311] analyzing module picorv32_wb
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/SKANDA MK/Documents/Codex/2026-10-01/take/PicoRV32_Project/rtl/backing_memory.v" into library work
+INFO: [VRFC 10-311] analyzing module backing_memory
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/SKANDA MK/Documents/Codex/2026-10-01/take/PicoRV32_Project/rtl/soc_top.v" into library work
+INFO: [VRFC 10-311] analyzing module soc_top
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/SKANDA MK/Documents/Codex/2026-10-01/take/PicoRV32_Project/sim/tb_workloads.v" into library work
+INFO: [VRFC 10-311] analyzing module tb_workloads

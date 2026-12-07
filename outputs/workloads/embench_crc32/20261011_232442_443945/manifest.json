@@ -1,0 +1,52 @@
+{
+  "workload": "embench_crc32",
+  "compiler": "riscv-none-elf-gcc.exe (xPack GNU RISC-V Embedded GCC x86_64) 15.2.0",
+  "flags": [
+    "-march=rv32i_zicsr_zicntr",
+    "-mabi=ilp32",
+    "-O2",
+    "-std=gnu11",
+    "-g",
+    "-ffreestanding",
+    "-fno-builtin",
+    "-ffunction-sections",
+    "-fdata-sections",
+    "-msmall-data-limit=0",
+    "-mno-relax"
+  ],
+  "definitions": [
+    "-DCPU_MHZ=1",
+    "-DGLOBAL_SCALE_FACTOR=1"
+  ],
+  "upstream_commits": {
+    "coremark": "1f483d5b8316753a742cbf5590caf5bd0a4e4777",
+    "embench": "09c2ed8c3b7008c95d08b038de4a3f6dc103ed70"
+  },
+  "binary_bytes": 1484,
+  "elf_sha256": "d78a1fed635668ff79b62555e06417a6054b02c8856f24fe551c1a3ba76dc9fe",
+  "aes_blocks": null,
+  "coremark_iterations": null,
+  "official_score": false,
+  "embench_global_scale": 1,
+  "embench_local_scale_override": 1,
+  "sets": 16,
+  "ways": 4,
+  "line_bytes": 16,
+  "policy": 0,
+  "memory_latency": 10,
+  "clock_ns": 10,
+  "trace": true,
+  "memory_bytes": 524288,
+  "measurement": "start/stop MMIO markers; startup and validation excluded",
+  "simulator": "iverilog",
+  "status": "passed",
+  "results": "C:\\Users\\SKANDA MK\\Documents\\Codex\\2026-10-01\\take\\outputs\\workloads\\embench_crc32\\20261011_232442_443945",
+  "source_sha256": {
+    "backing_memory.v": "4840ef1a2c5f89d31294fa95ab2deb687c2e0dd05436b5334aadb00c39586b71",
+    "picorv32.v": "fd142889e8178ef67f1cff17cb2d18b3adae56fcae2badf7cbcc4c4f5ac7960e",
+    "soc_top.v": "8148911a3669bad141dfc808e6901b75c7a473e36f5939cdec717097bb7a1b42",
+    "tb_workloads.v": "f1fa183b57eec53ef12fd8efc7dc8e0587f7c60df0525b1c01b046f854b23b27"
+  },
+  "rng_seed": "0xace1; advances each clock",
+  "cache_initial_condition": "reset at boot; startup/initialization warms cache before measurement"
+}

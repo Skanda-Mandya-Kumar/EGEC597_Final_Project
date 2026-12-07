@@ -1,0 +1,4 @@
+workload,run,sets,ways,line_bytes,policy,measured_cycles,native_instruction_count,hits,misses,evictions,reference_conflict_misses,cache_stall_cycles,logical_refill_bursts,logical_writeback_bursts,hit_rate,native_counter_cpi
+aes_like,20261011_231245_325753,16,4,16,0,2642633,348547,441364,749,749,0,1384259,749,699,0.998306,7.581856
+coremark,20261011_231431_310350,16,4,16,0,5792444,732263,916488,8054,8054,756,3129946,8054,854,0.991289,7.910333
+embench_crc32,20261011_232442_443945,16,4,16,0,257530,35880,39756,232,178,65,129364,232,3,0.994198,7.177536

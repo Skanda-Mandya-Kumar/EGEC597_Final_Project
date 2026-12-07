@@ -1,0 +1,19 @@
+{
+  "independent_lru_trace_replay_pass": true,
+  "counters": {
+    "accesses": 442113,
+    "hits": 441364,
+    "misses": 749,
+    "evictions": 749,
+    "dirty_evictions": 699,
+    "clean_evictions": 50,
+    "compulsory_misses": 22,
+    "reference_conflict_misses": 0,
+    "reference_capacity_misses": 727,
+    "instruction_hits": 369379,
+    "instruction_misses": 30,
+    "data_hits": 71985,
+    "data_misses": 719
+  },
+  "differences": {}
+}

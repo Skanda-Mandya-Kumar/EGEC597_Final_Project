@@ -1,0 +1,25 @@
+Vivado Simulator v2021.1
+Copyright 1986-1999, 2001-2021 Xilinx, Inc. All Rights Reserved.
+Running: C:/Xilinx/Vivado/2021.1/bin/unwrapped/win64.o/xelab.exe work.tb_workloads -s workload_sim -generic_top SETS=16 -generic_top WAYS=4 -generic_top LINE_BYTES=16 -generic_top POLICY=0 -generic_top MEMORY_LATENCY=10 -generic_top CLOCK_NS=10 
+Multi-threading is on. Using 10 slave threads.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+WARNING: [VRFC 10-3645] port 'mem_la_read' remains unconnected for this instance [C:/Users/SKANDA MK/Documents/Codex/2026-10-01/take/PicoRV32_Project/rtl/soc_top.v:13]
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling module work.picorv32_default
+Compiling module work.backing_memory(WORDS=131072,BOOT...
+Compiling module work.soc_top(MEMORY_BYTES=524288)
+Compiling module work.tb_workloads
+Built simulation snapshot workload_sim
+
+****** Webtalk v2021.1 (64-bit)
+  **** SW Build 3247384 on Thu Jun 10 19:36:33 MDT 2021
+  **** IP Build 3246043 on Fri Jun 11 00:30:35 MDT 2021
+    ** Copyright 1986-2021 Xilinx, Inc. All Rights Reserved.
+
+source C:/Users/SKANDA -notrace
+couldn't read file "C:/Users/SKANDA": permission denied
+INFO: [Common 17-206] Exiting Webtalk at Sun Oct 11 23:08:18 2026...

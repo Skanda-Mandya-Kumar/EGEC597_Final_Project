@@ -1,0 +1,3 @@
+WARNING: R:\PicoRV32_Project\rtl\backing_memory.v:32: $readmemh(C:/Users/SKANDA MK/Documents/Codex/2026-10-01/take/outputs/workloads/coremark/20261011_231431_310350/firmware.hex): Not enough words in the file for the requested range [0:131071].
+PASS: workload validated and metrics exported
+R:\PicoRV32_Project\sim\tb_workloads.v:165: $finish called at 66319230000 (1ps)

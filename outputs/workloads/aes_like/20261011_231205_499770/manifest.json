@@ -1,0 +1,43 @@
+{
+  "workload": "aes_like",
+  "compiler": "riscv-none-elf-gcc.exe (xPack GNU RISC-V Embedded GCC x86_64) 15.2.0",
+  "flags": [
+    "-march=rv32i_zicsr_zicntr",
+    "-mabi=ilp32",
+    "-O2",
+    "-g",
+    "-ffreestanding",
+    "-fno-builtin",
+    "-ffunction-sections",
+    "-fdata-sections",
+    "-msmall-data-limit=0",
+    "-mno-relax"
+  ],
+  "definitions": [
+    "-DAES_BLOCKS=64",
+    "-DAES_EXPECTED=540837932u"
+  ],
+  "upstream_commits": {
+    "coremark": "1f483d5b8316753a742cbf5590caf5bd0a4e4777",
+    "embench": "09c2ed8c3b7008c95d08b038de4a3f6dc103ed70"
+  },
+  "binary_bytes": 592,
+  "elf_sha256": "0cb15a2e8d26252247035701350e4bf9f6bd89b135c82066b16fc344b7aadc5d",
+  "aes_blocks": 64,
+  "coremark_iterations": null,
+  "official_score": false,
+  "embench_scale": null,
+  "sets": 16,
+  "ways": 4,
+  "line_bytes": 16,
+  "policy": 0,
+  "memory_latency": 10,
+  "clock_ns": 10,
+  "trace": true,
+  "memory_bytes": 524288,
+  "measurement": "start/stop MMIO markers; startup and validation excluded",
+  "simulator": "iverilog",
+  "status": "failed",
+  "results": "C:\\Users\\SKANDA MK\\Documents\\Codex\\2026-10-01\\take\\outputs\\workloads\\aes_like\\20261011_231205_499770",
+  "error": "Command failed; see C:\\Users\\SKANDA MK\\Documents\\Codex\\2026-10-01\\take\\outputs\\workloads\\aes_like\\20261011_231205_499770\\compile.log"
+}
