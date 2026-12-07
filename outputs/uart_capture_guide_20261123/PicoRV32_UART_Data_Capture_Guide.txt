@@ -1,0 +1,270 @@
+﻿Capturing PicoRV32 cache data over UART
+=======================================
+
+The board does the counting. Python reads those counts, checks that the packet arrived correctly, and saves them in a form we can analyse. This guide explains that path, what each packet contains, and how to keep useful results without counting the same execution twice.
+
+Cache counters → snapshot registers → UART transmitter → USB COM port → Python → CSV and Excel
+
+Serial parameter | Setting | What it means
+------------------------------------------------------------------------
+Baud rate | 115200 | The sender and receiver use the same serial bit rate.
+Data format | 8N1 | Eight data bits, no parity and one stop bit.
+Flow control | Off | No RTS/CTS or DSR/DTR flow-control handshake.
+Report period | About 1 second | One counter snapshot per report, not one packet per cache access.
+PC connection | COM10 | Use the actual COM number shown on your PC.
+
+Start a capture
+---------------
+
+Connect the Nexys 4 DDR through its PROG/UART USB port and program the required workload and policy image. Close any serial terminal that is already using the COM port. A COM port normally belongs to one application at a time.
+
+Open Windows CMD and run the following commands. The existing virtual environment already contains pyserial and openpyxl.
+
+cd /d "C:\Users\SKANDA MK\Documents\Codex\2026-10-01\take\outputs\uart"
+.venv\Scripts\python.exe capture_uart.py --list-ports
+.venv\Scripts\python.exe capture_uart.py --port COM10 --seconds 120 --label aes_lru
+
+Use the matching label for each workload and policy. The label names the files; it does not change or verify the FPGA replacement policy. For repeated executions, program AUTO_REPEAT=1 and let the capture run without pressing CPU RESET halfway through.
+
+The script prints the destination and creates three files in outputs\uart\captures: a raw text log, a decoded CSV and an Excel workbook. Keep the raw file. It is the record that lets you check where a number came from.
+
+What is inside one packet
+-------------------------
+
+The current packet starts with PICO3. Commas separate its fields, and carriage return plus line feed ends the line. Numeric fields are uppercase hexadecimal text. The checksum is the last field.
+
+Field position and name | Hex digits | Meaning
+------------------------------------------------------------------------
+0  PICO3 | Text | Identifies this packet format.
+1  sequence | 8 | Packet number; increases once per report.
+2  workload | 2 | 01 AES-like, 02 CoreMark, 03 Embench CRC32, 04 cache demo.
+3  status | 2 | Eight packed status and active-defense flags.
+4  cycles | 16 | Clock cycles in the marked measurement interval.
+5  hits | 16 | Cache hits in that interval.
+6  misses | 16 | Cache misses in that interval.
+7  evictions | 16 | Valid cache lines replaced in that interval.
+8  writebacks | 16 | Writebacks reported by the cache counter. The source counter includes partition-flush writebacks.
+9  stalls | 16 | Cycles spent waiting on cache requests.
+10  clock_hz | 8 | Configured clock frequency used for cycle conversion.
+11  transitions | 8 | Security monitor level-change count.
+12  suspicious_windows | 8 | Observation windows that crossed the pressure thresholds.
+13  flushes | 8 | Cache flushes used to change partition allocation safely.
+14  flush_writebacks | 8 | Dirty lines written back during those partition flushes.
+15  security_mode | 2 | Configured security option, not the instantaneous adaptive state.
+16  run_id | 8 | Execution identifier in the repeated-benchmark top.
+17  checksum | 2 | XOR of ASCII payload bytes before the final comma.
+
+There are 18 comma-separated fields including the checksum. A complete PICO3 line is 184 bytes including its final CR and LF. The six 16-digit counters are 64-bit values; the eight-digit fields are 32-bit values.
+
+Reading a packet without guessing
+---------------------------------
+
+This is an existing AES capture packet from the project. It is split across lines here only to make it readable; the UART sends it as one line.
+
+PICO3,00000000,01,1D,
+00000000002852C9,000000000006BC14,00000000000002ED,00000000000002ED,
+00000000000002BB,0000000000151F43,02FAF080,00000000,
+00000000,00000000,00000000,00,00000000,2A
+
+Value from the packet | Decimal value | Interpretation
+------------------------------------------------------------------------
+000000000006BC14 | 441364 | Cache hits
+00000000000002ED | 749 | Cache misses
+02FAF080 | 50000000 | Clock frequency in hertz
+1D | 29 | Done, measurement started, counters frozen and PASS.
+
+What the status bits mean
+-------------------------
+
+Mask in hex | Flag | Meaning when set
+------------------------------------------------------------------------
+01 | Done | The benchmark has finished.
+02 | Trap | The processor trapped.
+04 | Started | The measurement interval has started.
+08 | Frozen | Performance counters have stopped at the end marker.
+10 | PASS | The benchmark finished with result zero.
+20 | FAIL | The benchmark finished with a nonzero result.
+40 | Random override | The monitor requests random replacement.
+80 | Partition active | The cache is currently using partitioned ways.
+
+The security_mode IDs are 00 baseline, 01 forced random, 02 forced partitioning and 03 Adaptive. Under Adaptive, the configuration stays 03 while the monitor changes state. The current packet does not send the exact two-bit state or the POLICY ID. Active-defense flags help identify protection, but partition flushes can make them lag the requested state.
+
+What the Verilog sends
+----------------------
+
+The reporter copies counters into snapshot registers before it sends their characters. Otherwise, the upper and lower digits of a counter could come from different moments. This is an excerpt from uart_metrics.v; the other fields are copied in the same clock cycle.
+
+if (!sending && timer == CLOCK_HZ-1) begin
+    timer <= 0;
+    sending <= 1;
+    position <= 0;
+    checksum <= 0;
+    s_seq <= sequence;
+    sequence <= sequence + 1;
+    s_cycles <= cycles;
+    s_hits <= hits;
+    s_misses <= misses;
+    s_stalls <= stalls;
+end
+
+CLOCK_HZ is 50000000 in the board reporter. Counting that many clock ticks gives roughly one second between snapshots. The s_ registers hold the selected values while the transmitter works through the packet. The packet sequence changes even when a finished benchmark keeps reporting the same frozen result.
+
+How a character becomes serial bits
+-----------------------------------
+
+localparam integer TICKS = (CLOCK_HZ + BAUD/2) / BAUD;
+// Stop bit, eight data bits, then start bit in the shift register.
+frame <= {1'b1, data, 1'b0};
+tx <= 0;
+
+At 50 MHz and 115200 baud, TICKS is 434. The transmitter holds each bit for about 434 clock ticks. It sends a low start bit, eight data bits least-significant bit first, and a high stop bit. The idle wire is high. UART_TX is constrained to FPGA pin D4 and reaches the onboard USB-to-UART bridge.
+
+115200 baud means about 115200 bits per second on this binary link. With 8N1, each byte takes ten bits on the wire, so the theoretical payload rate is about 11520 bytes per second. A 184-byte report takes about 16 milliseconds. That is separate from the one-second snapshot period.
+
+The CPU does not wait for a character every time a cache hit occurs. Cache counters update locally; the reporting circuit sends a periodic copy. This is why a relatively slow UART can report a much faster processor.
+
+How Python receives and checks the data
+---------------------------------------
+
+This shortened example uses the real parse_frame helper in capture_uart.py. Run it from outputs\uart if you copy it into a separate file. The full capture script also saves every received line before parsing it.
+
+import serial
+from capture_uart import parse_frame, HEADERS
+
+with serial.Serial("COM10", 115200, timeout=1,
+                   rtscts=False, dsrdtr=False) as port:
+    while True:
+        raw = port.readline()
+        if not raw:
+            continue
+        try:
+            values = parse_frame(raw.decode("ascii"))
+        except (ValueError, UnicodeError):
+            continue
+        row = dict(zip(HEADERS, values))
+        print(row["hits"], row["misses"])
+
+serial.Serial opens the COM port. PySerial defaults to eight data bits, no parity and one stop bit, matching 8N1. timeout=1 stops an empty read from waiting forever. readline collects bytes up to the newline; an empty result simply means no line arrived before the timeout.
+
+decode turns bytes into text. parse_frame checks the packet format, expected field widths and checksum, then converts the numbers. zip attaches readable column names to the returned values, so the rest of the code can use row["hits"] instead of remembering a column number.
+
+The checksum and hexadecimal conversion
+---------------------------------------
+
+payload, check = line.strip().rsplit(",", 1)
+checksum = 0
+for byte in payload.encode("ascii"):
+    checksum ^= byte
+if len(check) != 2 or checksum != int(check, 16):
+    raise ValueError("checksum mismatch")
+fields = payload.split(",")
+hits = int(fields[5], 16)
+misses = int(fields[6], 16)
+
+strip removes the line ending; it does not remove measurement fields. rsplit separates the final checksum from the payload. The XOR operates on the transmitted ASCII bytes. int(value, 16) converts hexadecimal text to an integer. A failed check excludes the line from analysis, while the original raw log remains available. XOR catches many accidental errors, but it is not cryptographic protection.
+
+How I keep only the important benchmark rows
+--------------------------------------------
+
+A packet is a report, not necessarily a new benchmark execution. A short benchmark can finish before the first report, then send the same frozen counters several times. Counting every PASS packet as another execution would inflate the sample count.
+
+For a timed repeated-run comparison, I keep one final PASS row per new run_id. I conservatively exclude the first observed run because it may have begun before my recording window. Its counters can still contain a complete measurement; excluding it keeps the timed observation rule consistent.
+
+finals = {}
+for row in rows:
+    if row["status"] != "PASS":
+        continue
+    if int(row["run_id"]) == first_observed_run:
+        continue
+    finals[int(row["run_id"])] = row
+cleaned = [finals[k] for k in sorted(finals)]
+
+The dictionary is the useful part: writing another row under the same run ID replaces the older snapshot. A different run ID creates another entry, even if its hit and miss counts happen to be identical. This excerpt shows the core idea; the supplied trimming helper also rejects resets, mixed configurations and FAIL or TRAP reports.
+
+Packet sequence | Run ID | Status | Action in a repeated-run summary
+------------------------------------------------------------------------
+0 | 0 | PASS | Exclude the first observed execution.
+1 | 1 | RUNNING | Wait for the completed result.
+2 | 1 | PASS | Keep provisionally.
+3 | 1 | PASS | Replace packet 2 for this same execution.
+4 | 2 | RUNNING | Wait for the completed result.
+5 | 2 | PASS | Keep as a second distinct execution.
+
+The result contains two executions: run 1 from packet 3 and run 2 from packet 5. Do not deduplicate by hit count, miss count or packet sequence. Keep sessions separate when you reprogram or reset the board, because sequence and run numbers can restart.
+
+A FAIL or TRAP needs investigation; it should not quietly disappear while successful runs remain. For repeated captures, the existing experiment collector checks the workload, security configuration, sequence order, elapsed coverage and number of completed runs. Its original session metadata assumes POLICY=0, so record the actual replacement policy explicitly when studying other policies.
+
+Create the small analysis file
+------------------------------
+
+The companion trim_uart_results.py takes a decoded CSV, keeps the completed independent runs and writes a new important CSV. The original capture is left untouched. Excel can open the important CSV directly.
+
+cd /d "C:\Users\SKANDA MK\Documents\Codex\2026-10-01\take\outputs\uart"
+set "TOOLS=..\uart_capture_guide_20261123"
+.venv\Scripts\python.exe "%TOOLS%\trim_uart_results.py" ^
+  captures\YOUR_CAPTURE.csv --policy LRU
+
+Replace YOUR_CAPTURE.csv with the filename printed by the capture script. The helper creates YOUR_CAPTURE_important.csv and a small metadata JSON file. --policy records what you programmed; PICO3 does not transmit the replacement-policy ID, so Python cannot verify that label from the packet.
+
+For an intentional single completed execution, add --include-first. For a repeated 120-second experiment, leave that option off and enable AUTO_REPEAT. A file containing only repeated snapshots of one run is not a repeated-execution experiment.
+
+The calculations after trimming
+-------------------------------
+
+accesses = hits + misses
+hit_rate_percent = 100 * hits / accesses
+elapsed_ms = 1000 * cycles / clock_hz
+stall_percent = 100 * cache_stall_cycles / cycles
+
+The important CSV keeps the workload, policy label, security configuration, run ID, cycles, hits, misses, hit rate, evictions, writebacks, stalls, execution time and security counters. For an overall hit rate across runs, sum hits and misses first, then divide; do not average percentages when the runs contain different numbers of accesses.
+
+Treat a live Adaptive trace differently
+---------------------------------------
+
+For live activity, keep the time-ordered reports instead of reducing each run to one PASS row. The standalone cache demo reports RUNNING and uses run_id as a repeating demonstration-cycle number, so the benchmark-only trimming helper is not the right filter for that trace.
+
+# Use two rows from the same uninterrupted counter history.
+dh = now["hits"] - previous["hits"]
+dm = now["misses"] - previous["misses"]
+interval_miss_rate = 100 * dm / (dh + dm) if dh + dm > 0 else None
+
+Start a new baseline when counters reset. A blank interval rate means there were no newly counted accesses, not a zero-percent miss rate. Once benchmark performance counters are frozen, zero deltas do not prove the cache itself is idle. One-second reports can also miss fast state changes; exact window histories need faster reports or event buffering.
+
+Saving files and explaining the method
+--------------------------------------
+
+The full capture script first writes raw text, then a validated CSV row, then an Excel row. These are the relevant lines, shown as an excerpt rather than a standalone program.
+
+raw.write(data.decode("ascii", errors="replace"))
+raw.flush()
+row = parse_frame(data.decode("ascii"))
+writer.writerow(row)
+csvfile.flush()
+sheet.append([str(x) if isinstance(x, int) and
+              abs(x) > 999999999999999 else x for x in row])
+book.save(output_path)
+
+Saving raw data before parsing keeps evidence of partial or rejected packets. CSV is easy to inspect and process again. Excel gives you a readable table. The large-integer check stores very long counters as text because Excel only preserves about 15 significant decimal digits. In the actual script, a try/except handles malformed lines and save errors.
+
+A short explanation for a project discussion
+--------------------------------------------
+
+“My FPGA records cache events in hardware counters. A Verilog reporter snapshots the counters and sends a checksum-protected ASCII packet over UART at 115200 baud using 8N1. Python reads the virtual COM port, checks the packet and converts hexadecimal fields into numbers. I preserve the raw log, then keep one final PASS snapshot per independent execution for benchmark comparisons. For Adaptive activity, I keep the reports in time order and compare interval changes.”
+
+If a capture does not look right
+--------------------------------
+
+What you see | What to check
+------------------------------------------------------------------------
+No serial rows | Check the powered board, PROG/UART cable, COM number and programmed UART-enabled top.
+Port cannot open | Close other serial terminals and confirm the COM number has not changed.
+Garbled text or rejected frames | Match 115200 and 8N1. A first partial line can be rejected normally; repeated failures need investigation.
+Many identical PASS rows | Check run_id. You may be seeing repeated snapshots, or AUTO_REPEAT may be off.
+Only one completed run remains | Use automatic repeats for a timed comparison, or --include-first for an intentional single run.
+
+Where the behavior comes from
+-----------------------------
+
+Project files reviewed: rtl/soc_top.v, rtl/uart_metrics.v, rtl/uart_tx.v, rtl/nexys4ddr_uart_top.v, outputs/uart/uart.xdc, outputs/uart/capture_uart.py and outputs/experiments_20261109/experiment.py. The rtl paths are under PicoRV32_Project. The example packet is from the existing AES session dated November 9, 2026.
+
+The current packet does not contain native instruction counts, CPI/IPC, first-reference classifications or exact instantaneous security level. Those need extra fields or a different logging path. The separate replacement-policy and dynamic comparison workbooks were built from testbench records; this UART procedure is the path for collecting and identifying board logs.

@@ -1,0 +1,11 @@
+{
+  "frames_read": 122,
+  "first_observed_run": 0,
+  "first_observed_run_included": false,
+  "repeated_pass_snapshots_removed": 58,
+  "completed_runs": 59,
+  "source": "C:\\Users\\SKANDA MK\\Documents\\Codex\\2026-10-01\\take\\outputs\\experiments_20261109\\sessions\\aes_m0_20261109T164542_366118Z\\frames.csv",
+  "source_sha256": "6334a2c88f313bea380102c0dfa370ba62c052b77a148eaf2d5c3784a5a8cc0d",
+  "replacement_policy": "LRU",
+  "policy_note": "Host-supplied label; PICO3 does not transmit replacement policy ID."
+}
